@@ -267,13 +267,17 @@ if (document.getElementById('descGiornoIsolato') && sorgenteTesti && sorgenteTes
         numeroCarta = somma;
     }
 
+    const archetipoGBreve = archetipoG
+        .replace(/\s*\([^)]*\)/g, '')
+        .replace(/^Archetipo:\s*/i, '')
+        .trim();
     const archetipoGFormattato = (archetipoG || '').replace(/\s*\(/, '<br>(');
 
     // Inserimento HTML con .testo-segreto incluso per la modale unica
     document.getElementById('descGiornoIsolato').innerHTML = `
         <div class="anteprima-card" onclick="apriApprofondimento(this, 'giorno')">
             <img src="carte/${numeroCarta}.png" alt="${archetipoG}" class="img-carta" onerror="this.style.display='none';">
-            <h4 class="titolo-archetipo">Archetipo: ${archetipoGFormattato}</h4>
+            <h4 class="titolo-archetipo">${archetipoGBreve}</h4>
             <p class="testo-clicca">➔ Clicca qui per leggere l'analisi completa</p>
             
             <div class="testo-segreto" style="display:none;">
@@ -364,12 +368,16 @@ if (document.getElementById('descAnnoPers')) {
     if (mapData && mapData[annoPersonale]) {
         const t = mapData[annoPersonale];
         const archetipoAP = t.nome || "";
+        const archetipoAPBreve = archetipoAP
+            .replace(/\s*\([^)]*\)/g, '')
+            .replace(/^Archetipo:\s*/i, '')
+            .trim();
         const archetipoAPFormattato = (archetipoAP || '').replace(/\s*\(/, '<br>(');
 
         document.getElementById('descAnnoPers').innerHTML = `
             <div class="anteprima-card" onclick="apriApprofondimento(this, 'anno')">
                 <img src="carte/${annoPersonale}.png" alt="${archetipoAP}" class="img-carta" onerror="this.style.display='none';">
-                <h4 class="titolo-archetipo">${archetipoAPFormattato}</h4>
+                <h4 class="titolo-archetipo">${archetipoAPBreve}</h4>
                 <p class="testo-clicca">➔ Clicca qui per leggere l'analisi completa</p>
                 
                 <div class="testo-segreto" style="display:none;">
@@ -482,11 +490,11 @@ function apriModalGiornoPersonale(giorno) {
     if (titoloModale) titoloModale.innerText = `Giorno Personale ${giornoRidotto}`;
     if (sottotitoloModale) sottotitoloModale.innerHTML = "";
 
-    // 4. Iniezione del layout specifico per il Giorno Personale
+    // 4. Iniezione del layout specifico per il Giorno Personale (titolo completo nella modale)
     if (contenutoModale) {
         contenutoModale.innerHTML = `
             <div style="text-align: center; margin-bottom: 20px;">
-                <img src="carte/${giornoRidotto}.png" alt="${archetipo}" style="max-width: 130px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
+                <img src="carte/${giornoRidotto}.png" alt="${archetipo}" onerror="this.style.display='none';" style="max-width: 130px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
             </div>
 
             <h3 class="archetipo-nome">${archetipoFormattato}</h3>
@@ -561,12 +569,15 @@ if (numDestinoVal && !isNaN(numDestinoVal)) {
     // 3. Iniezione dell'anteprima cliccabile dentro descCammino
     if (document.getElementById('descCammino') && datiDestino) {
         const nomeDestino = datiDestino.nome || "";
-        const nomeFormattato = (nomeDestino || '').replace(/\s*\(/, '<br>(');
+        const nomeBreveDestino = nomeDestino
+            .replace(/\s*\([^)]*\)/g, '')
+            .replace(/^Archetipo:\s*/i, '')
+            .trim();
 
         document.getElementById('descCammino').innerHTML = `
             <div class="anteprima-card" onclick="apriModalDestino(${numDestinoVal})">
                 <img src="carte/${numDestinoVal}.png" alt="${nomeDestino}" class="img-carta" onerror="this.style.display='none';">
-                <h4 class="titolo-archetipo">${nomeFormattato}</h4>
+                <h4 class="titolo-archetipo">${nomeBreveDestino}</h4>
                 <p class="testo-clicca">➔ Clicca qui per leggere l'analisi completa</p>
             </div>
         `;
@@ -609,7 +620,6 @@ function apriModalDestino(numero) {
             </div>
 
             <h3 class="archetipo-nome" style="text-align: center; margin-bottom: 15px;">${nomeFormattato}</h3>
-
             ${t.sottotitolo ? `
 	    <div style="background: rgba(212, 175, 55, 0.06); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 8px; padding: 12px; margin-bottom: 15px; text-align: center;">
     	    <h4 style="color: #d4af37; margin-top: 0; margin-bottom: 6px; font-size: 0.95em; text-transform: uppercase;">QUALITÀ</h4>
@@ -687,12 +697,15 @@ if (numAnimaVal && !isNaN(numAnimaVal)) {
     // 3. Iniezione dell'anteprima cliccabile dentro descAnima
     if (document.getElementById('descAnima') && datiAnima) {
         const nomeAnima = datiAnima.nome || "";
-        const nomeFormattato = (nomeAnima || '').replace(/\s*\(/, '<br>(');
+        const nomeBreveAnima = nomeAnima
+            .replace(/\s*\([^)]*\)/g, '')
+            .replace(/^Archetipo:\s*/i, '')
+            .trim();
 
         document.getElementById('descAnima').innerHTML = `
             <div class="anteprima-card" onclick="apriModalAnima(${numAnimaVal})">
                 <img src="carte/${numAnimaVal}.png" alt="${nomeAnima}" class="img-carta" onerror="this.style.display='none';">
-                <h4 class="titolo-archetipo">${nomeFormattato}</h4>
+                <h4 class="titolo-archetipo">${nomeBreveAnima}</h4>
                 <p class="testo-clicca">➔ Clicca qui per leggere l'analisi completa</p>
             </div>
         `;
@@ -733,8 +746,7 @@ function apriModalAnima(numero) {
             <div style="text-align: center; margin-bottom: 20px;">
                 <img src="carte/${num}.png" alt="${nomeArchetipo}" style="max-width: 130px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.4);" onerror="this.style.display='none';">
             </div>
-
-            <h3 class="archetipo-nome" style="text-align: center; margin-bottom: 15px;">${nomeFormattato}</h3>
+            <div class="archetipo-nome" style="margin-bottom: 15px;">${nomeFormattato}</div>
 
             ${t.sottotitolo ? `
             <div style="background: rgba(212, 175, 55, 0.06); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 8px; padding: 12px; margin-bottom: 15px; text-align: center;">
@@ -813,12 +825,15 @@ if (numPersonaVal && !isNaN(numPersonaVal)) {
     // 3. Iniezione dell'anteprima cliccabile dentro descPersona
     if (document.getElementById('descPersona') && datiPersona) {
         const nomePersona = datiPersona.nome || "";
-        const nomeFormattato = (nomePersona || '').replace(/\s*\(/, '<br>(');
+        const nomeBrevePersona = nomePersona
+            .replace(/\s*\([^)]*\)/g, '')
+            .replace(/^Archetipo:\s*/i, '')
+            .trim();
 
         document.getElementById('descPersona').innerHTML = `
             <div class="anteprima-card" onclick="apriModalPersona(${numPersonaVal})">
                 <img src="carte/${numPersonaVal}.png" alt="${nomePersona}" class="img-carta" onerror="this.style.display='none';">
-                <h4 class="titolo-archetipo">${nomeFormattato}</h4>
+                <h4 class="titolo-archetipo">${nomeBrevePersona}</h4>
                 <p class="testo-clicca">➔ Clicca qui per leggere l'analisi completa</p>
             </div>
         `;
@@ -915,21 +930,17 @@ window.apriModalPersona = apriModalPersona;
 // ============================================================================
 let numQuintessenzaVal = 0;
 
-// Recupero valore da variabile globale, elemento DOM o calcolo (Destino + Persona)
-if (typeof numeroQuintessenza !== 'undefined' && numeroQuintessenza) {
-    numQuintessenzaVal = parseInt(numeroQuintessenza, 10);
-} else if (window.numeroQuintessenza) {
-    numQuintessenzaVal = parseInt(window.numeroQuintessenza, 10);
+if (window.numeroQuintessenza) {
+    numQuintessenzaVal = parseInt(String(window.numeroQuintessenza).split('/')[0], 10);
 } else if (document.getElementById('numQuintessenza') && document.getElementById('numQuintessenza').innerText) {
-    numQuintessenzaVal = parseInt(document.getElementById('numQuintessenza').innerText, 10);
+    numQuintessenzaVal = parseInt(document.getElementById('numQuintessenza').innerText.split('/')[0], 10);
 } else {
-    // Calcolo di riserva: Somma di Destino e Persona (Io)
-    const dVal = parseInt(window.numeroDestino || document.getElementById('numDestino')?.innerText || 0, 10);
-    const pVal = parseInt(window.numeroPersona || document.getElementById('numPersona')?.innerText || 0, 10);
-    if (dVal && pVal) {
-        let somma = dVal + pVal;
-        // Riduzione teosofica preservando Maestri e Karmici
-        while (somma > 9 && somma !== 11 && somma !== 22 && somma !== 33 && somma !== 44 && somma !== 13 && somma !== 14 && somma !== 16 && somma !== 19) {
+    const dVal = parseInt(String(window.numeroDestino || document.getElementById('numCammino')?.innerText || 0).split('/')[0], 10);
+    const ioVal = parseInt(String(window.numeroIo || document.getElementById('numEspressione')?.innerText || 0).split('/')[0], 10);
+    const protettiQ = [11, 22, 33, 44, 13, 14, 16, 19];
+    if (dVal && ioVal) {
+        let somma = dVal + ioVal;
+        while (somma > 9 && !protettiQ.includes(somma)) {
             somma = String(somma).split('').reduce((acc, digit) => acc + parseInt(digit, 10), 0);
         }
         numQuintessenzaVal = somma;
@@ -937,19 +948,17 @@ if (typeof numeroQuintessenza !== 'undefined' && numeroQuintessenza) {
 }
 
 if (numQuintessenzaVal && !isNaN(numQuintessenzaVal)) {
+    window.numeroQuintessenza = numQuintessenzaVal;
 
-    // 1. Aggiorna il numero nella card della Quintessenza
     if (document.getElementById('numQuintessenza')) {
-        document.getElementById('numQuintessenza').innerText = numQuintessenzaVal;
+        document.getElementById('numQuintessenza').innerText = typeof format === 'function' ? format(numQuintessenzaVal) : numQuintessenzaVal;
     }
 
-    // 2. Recupero sorgente dati dal ramo .quintessenza
-    const mappaQuintessenza = window.DESTINO_ANIMA?.quintessenza || 
+    const mappaQuintessenza = window.DESTINO_ANIMA?.quintessenza ||
                               (window.TESTI_PITAGORA || TESTI_PITAGORA)?.quintessenza;
 
     const datiQuintessenza = mappaQuintessenza ? (mappaQuintessenza[numQuintessenzaVal] || mappaQuintessenza[String(numQuintessenzaVal)]) : null;
 
-    // 3. Iniezione dell'anteprima cliccabile dentro descQuintessenza
     if (document.getElementById('descQuintessenza') && datiQuintessenza) {
         const nomeQuintessenza = datiQuintessenza.nome || "";
         const nomeFormattato = (nomeQuintessenza || '').replace(/\s*\(/, '<br>(');
@@ -1244,6 +1253,7 @@ function ottieniNomeImmagineOmbra(valoreOmbra) {
 
 // Mappa diretta per i nomi delle ombre se i database non sono pronti
 const nomiOmbreDefault = {
+    0: "L'Angelo caduto (L'ombra del Liberatore)",
     1: "Il Ribelle (L'ombra del Guerriero)",
     2: "L'Orfano (L'ombra del Fanciullo)",
     3: "Lo Straniero (L'ombra del Giullare)",
@@ -1485,22 +1495,34 @@ if (typeof oGiov !== 'undefined' && typeof oMat !== 'undefined' && typeof oPrinc
         if (document.getElementById('bloccoData')) document.getElementById('bloccoData').style.display = 'none';
     }
 
-    // 4. Calcolo della Quintessenza
-    let quintessenza = "";
-    if (datiTesto.espressione && destino) {
-        const espStretta = riduciMonocifraStretta(datiTesto.espressione);
-        const destStretto = riduciMonocifraStretta(destino);
-        quintessenza = riduciNumero(espStretta + destStretto, true);
+  // 4. Calcolo della Quintessenza (preserva 11, 22, 33, 44 e karmici 13, 14, 16, 19)
+let quintessenza = "";
+if (datiTesto.espressione && destino) {
+    const ioNum = parseInt(String(datiTesto.espressione).split('/')[0], 10) || 0;
+    const destNum = parseInt(String(destino).split('/')[0], 10) || 0;
+    const protettiQ = [11, 22, 33, 44, 13, 14, 16, 19];
+    let q = ioNum + destNum;
+    while (q > 9 && !protettiQ.includes(q)) {
+        q = String(q).split('').reduce((acc, d) => acc + parseInt(d, 10), 0);
     }
+    quintessenza = q;
+    window.numeroQuintessenza = q;
+}
 
-    if (quintessenza) {
-        if (document.getElementById('numQuintessenza')) document.getElementById('numQuintessenza').innerText = format(quintessenza);
-        if (document.getElementById('descQuintessenza')) document.getElementById('descQuintessenza').innerHTML = compilaSchedaSicura(quintessenza);
-        if (document.getElementById('sezioneQuintessenza')) document.getElementById('sezioneQuintessenza').style.display = 'block';
-        testoCopiaGlobale += `Quintessenza: ${format(quintessenza)} (${estraiNomeArchetipo(quintessenza)})\n`;
-    } else {
-        if (document.getElementById('sezioneQuintessenza')) document.getElementById('sezioneQuintessenza').style.display = 'none';
+if (quintessenza) {
+    if (document.getElementById('numQuintessenza')) {
+        document.getElementById('numQuintessenza').innerText = format(quintessenza);
     }
+    if (document.getElementById('descQuintessenza')) {
+        document.getElementById('descQuintessenza').innerHTML = compilaSchedaSicura(quintessenza);
+    }
+    if (document.getElementById('sezioneQuintessenza')) {
+        document.getElementById('sezioneQuintessenza').style.display = 'block';
+    }
+    testoCopiaGlobale += `Quintessenza: ${format(quintessenza)} (${estraiNomeArchetipo(quintessenza)})\n`;
+} else if (document.getElementById('sezioneQuintessenza')) {
+    document.getElementById('sezioneQuintessenza').style.display = 'none';
+}
 
     // 5. SOPRANNOME / FIRMA ALTERNATIVA
     if (soprannome) {

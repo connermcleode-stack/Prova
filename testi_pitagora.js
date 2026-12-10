@@ -60,7 +60,7 @@ window.TESTI_PITAGORA = {
 3: {
   nome: "Il Giullare (Artista e Comunicatore)",
   sottotitolo: "Gli anni dell’espressione di sé",
-  introduzione: "Questa fase invita a uscire dall’ombra, abbandonare l'autocritica e celebrare se stessi con gioia e spontaneità. È un periodo favorevole per la creatività, la comunicazione, la scrittura, lo studio e i viaggi intesi come ampliamento della mente. Negare la propria voce o reprimere l'autoespressione in questo ciclo rischia di sfociare in frustrazione o iper-criticismo: occorre lasciar emergere il proprio carisma e imparare a godersi la vita.",
+  introduzione: "Questa fase invita a uscire dall’ombra, abbandonare l'autocritica e celebrare sè stessi con gioia e spontaneità. È un periodo favorevole per la creatività, la comunicazione, la scrittura, lo studio e i viaggi intesi come ampliamento della mente. Negare la propria voce o reprimere l'autoespressione in questo ciclo rischia di sfociare in frustrazione o iper-criticismo: occorre lasciar emergere il proprio carisma e imparare a godersi la vita.",
   cicli: {
     ciclo1: {
       titolo: "1° Ciclo di Vita (Infanzia e Giovinezza)",
@@ -150,7 +150,7 @@ window.TESTI_PITAGORA = {
     },
     ciclo2: {
       titolo: "2° Ciclo di Vita (Costruzione e Affermazione)",
-      lezioni: "Si lascia da parte un atteggiamento troppo mentale o distaccato per ritrovare sensibilità, tolleranza e un senso di 'ritorno a casa'. La lezione è cadere le maschere e adottare uno stile di vita armonioso e sano, curando l'ambiente domestico come specchio dell'anima.",
+      lezioni: "Si lascia da parte un atteggiamento troppo mentale o distaccato per ritrovare sensibilità, tolleranza e un senso di 'ritorno a casa'. La lezione è far cadere le maschere e adottare uno stile di vita armonioso e sano, curando l'ambiente domestico come specchio dell'anima.",
       potenziali: "Sintonizzandosi sulla frequenza del cuore, cresce il desiderio di aiutare il prossimo. È il momento ideale per attrarre relazioni affini, formare un'unione, sposarsi, creare casa o assumere ruoli di responsabilità e supporto sociale."
     },
     ciclo3: {
@@ -195,7 +195,7 @@ window.TESTI_PITAGORA = {
 8: {
   nome: "Il Sovrano (Realizzatore e Stratega)",
   sottotitolo: "Gli anni del potere personale",
-  introduzione: "Questo ciclo invita a riconoscere il proprio potere personale e la capacità di trasformare le idee in realtà concreta, fungendo da ponte tra visione spirituale e mondo materiale. È un periodo orientato all'indipendenza, all'organizzazione e al successo (finanziario, professionale o artistico a seconda dei propri numeri). La lezione centrale è valorizzare se stessi e reclamatare ciò che spetta, ricordando che la vera autorevolezza e l'abbondanza si ottengono ponendosi al servizio di una causa superiore con integrità e distacco.",
+  introduzione: "Questo ciclo invita a riconoscere il proprio potere personale e la capacità di trasformare le idee in realtà concreta, fungendo da ponte tra visione spirituale e mondo materiale. È un periodo orientato all'indipendenza, all'organizzazione e al successo (finanziario, professionale o artistico a seconda dei propri numeri). La lezione centrale è valorizzare sè stessi e reclamare ciò che spetta, ricordando che la vera autorevolezza e l'abbondanza si ottengono ponendosi al servizio di una causa superiore con integrità e distacco.",
   cicli: {
     ciclo1: {
       titolo: "1° Ciclo di Vita (Infanzia e Giovinezza)",
@@ -269,7 +269,7 @@ window.TESTI_PITAGORA = {
     ciclo4: {
       titolo: "4° Ciclo di Vita (Integrazione e Nuova Saggezza)",
       lezioni: "Occorre rilasciare il controllo della mente razionale, superando il senso di inadeguatezza legato al non sentirsi conformi alla massa. La sfida è lasciar risplendere la propria luce interiore e accettare la propria unicità per integrarsi serenamente nel mondo.",
-      potenziali: "Con la maturità si affinano spiccati doni di intuizione e percezione. La propria presenza diventa un catalizzatore per il risveglio altrui: ci si trasforma in veri e propri canali di Luce, grado di ispirare e accompagnare gli altri verso il benessere."
+      potenziali: "Con la maturità si affinano spiccati doni di intuizione e percezione. La propria presenza diventa un catalizzatore per il risveglio altrui: ci si trasforma in veri e propri canali di Luce, in grado di ispirare e accompagnare gli altri verso il benessere."
     }
 }
   },
@@ -714,7 +714,7 @@ annoPersonale: {
 6: {
   nome: "Archetipo 6: L'Angelo Custode (Protettivo e Mediatore)",
   sottotitolo: "Scelte importanti, affetti, responsabilità e creatività",
-  introduzione: "L'Anno Personale 6 pone al centro dell'attenzione la casa, la famiglia, le relazioni intime e l'espressione della creatività. Dopo i cambiamenti e la spinta all'avventura del periodo precedente, senti il bisogno di trovare stabilità, bellezza e armonia nel tuo ambiente. È un momento di maturazione e di 'ritorno in se stessi', caratterizzato da scelte fondamentali per il futuro. Questa vibrazione ti chiama ad assumerti nuove responsabilità e a prenderti cura di chi ami, ponendo però al primo posto il rispetto per la tua dignità e la tua autostima.",
+  introduzione: "L'Anno Personale 6 pone al centro dell'attenzione la casa, la famiglia, le relazioni intime e l'espressione della creatività. Dopo i cambiamenti e la spinta all'avventura del periodo precedente, senti il bisogno di trovare stabilità, bellezza e armonia nel tuo ambiente. È un momento di maturazione e di 'ritorno in sè stessi', caratterizzato da scelte fondamentali per il futuro. Questa vibrazione ti chiama ad assumerti nuove responsabilità e a prenderti cura di chi ami, ponendo però al primo posto il rispetto per la tua dignità e la tua autostima.",
   opportunita: "Fase estremamente propizia per consolidare relazioni d'amore, sposarsi, ingrandire la famiglia o cambiare/arredare casa rendendola più accogliente. In ambito lavorativo o personale, è un anno fortunato per avviare progetti creativi di valore, assumere ruoli di guida o consulenza e raggiungere un solido successo economico. Si creano legami autentici e nascono amicizie basate sulla condivisione sincera.",
   sfide: "La spiccata sensibilità emotiva può portare a un aumento dell'ansia, delle preoccupazioni o della tendenza all'iperprotettività e all'interferenza nelle vite altrui. Il rischio è di creare rapporti di dipendenza o di annullarsi per gli altri. Le relazioni oramai tossiche o prive di integrità potrebbero giungere a un punto di crisi definitiva: persistendo nella falsità o nelle polemiche si rischia solo di generare conflitti e isolamento.",
   consigliPratici: "Impara a bilanciare l'aiuto verso gli altri con la tua libertà personale, evitando di diventare invadente. Dedicati ad attività artistiche, alla cura degli spazi di casa e al tuo senso estetico. Per rafforzare la tua autostima, fai un elenco delle tue qualità migliori, dei motivi per cui apprezzi te stesso e dei complimento sinceri che ricevi più di frequente."
@@ -741,7 +741,7 @@ annoPersonale: {
   introduzione: "L'Anno Personale 9 rappresenta il culmine e la chiusura dell'intero ciclo di nove anni. È un crocevia fondamentale, un 'punto zero' in cui la fine e l'inizio si toccano per fare spazio a una rinascita. Questa vibrazione ti invita a portare a termine i progetti rimasti in sospeso, tagliando i rami secchi e rilasciando le zavorre del passato. Piuttosto che avviare iniziative totalmente nuove, è il momento di fare pulizia materiale, emotiva e relazionale, accogliendo il perdono e la gratitudine per liberarti da ferite e condizionamenti obsoleti.",
   opportunita: "Fase straordinaria per chiudere capitoli ormai logori e raccogliere i frutti finali del tuo percorso con un forte senso di liberazione. Aumentano la generosità, l'idealismo, la tolleranza e la spinta verso il volontariato o l'aiuto al prossimo. È un anno estremamente propizio per saldare debiti, fare viaggi rigeneranti, traslocare, vendere immobili o persino concedersi un periodo di pausa sabbatica per riconnetterti con la tua vera vocazione.",
   sfide: "Opporre resistenza al cambiamento o aggrapparsi con nostalgia a situazioni e relazioni giunte al termine genererà forte pressione emotiva e frustrazione. Il rischio è di trascinare i vecchi nodi irrisolti nel ciclo successivo. Attenzione anche all'eccesso di ambizione o alla tendenza a voler mantenere il controllo a tutti i costi: la vera sfida è imparare a lasciar andare con umiltà e benevolenza.",
-  consigliPratici: "Fai decluttering nel tuo spazio fisico eliminando o regalando ciò che non ti serve più. Svolgi un esercizio sul perdono: individua chi ti ha ferito in passato, riconsci quali lezioni di forza ne hai tratto e sciogli il legame dicendo 'ti benedico e ti lascio andare'. Accogli la fine come la premessa indispensabile per la tua prossima fioritura."
+  consigliPratici: "Fai decluttering nel tuo spazio fisico eliminando o regalando ciò che non ti serve più. Svolgi un esercizio sul perdono: individua chi ti ha ferito in passato, riconosci quali lezioni di forza ne hai tratto e sciogli il legame dicendo 'ti benedico e ti lascio andare'. Accogli la fine come la premessa indispensabile per la tua prossima fioritura."
 }
 },
 

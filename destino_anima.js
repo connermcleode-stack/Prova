@@ -23,16 +23,16 @@ window.DESTINO_ANIMA = {
   sottotitolo: "Sensibilità, intuito, cooperazione e ricerca dell'armonia",
   introduzione: "Il Destino 2 vi chiama a comprendere l'umiltà, la pazienza e l'arte della collaborazione disinteressata. Dotati di profonda sensibilità e intuito, il vostro scopo principale in questa vita è creare ponti, portare pace ed equilibrio tra dare e ricevere, offrendo un supporto prezioso e fedele senza annullare voi stessi.",
   opportunita: "Straordinario intuito, naturale attitudine al lavoro di squadra e di supporto. Personalità pacifica, diplomatica, estremamente affidabile, compassionevole ed onesta. Spiccate inclinazioni artistiche ed espressive (musica, pittura, scrittura).",
-  sfide: "Tendenza a compiacere troppo gli altri o a cadere nel ruolo di vittima. Rischio di cedere all'insicurezza se sotto pressione o affrettati. Possibile insoddisfazione o errore di valutazione quando si affida solo alla mente razionale ignorando l'intuito.",
+  sfide: "Tendenza a compiacere troppo gli altri o a cadere nel ruolo di vittima. Rischio di cedere all'insicurezza se sotto pressione. Possibile insoddisfazione o errore di valutazione quando ci si affida solo alla mente razionale ignorando l'intuito.",
   consigliPratici: "Impara a comunicare apertamente i tuoi bisogni senza covare risentimento. Procedi sempre al tuo ritmo naturale ed evita lo stress da urgenza. Nutri la fiducia in te stesso e coltiva relazioni con persone che sappiano apprezzare la tua sensibilità.",
-  carriera: "Assistenza personale e dirigenziale, diplomazia, lavoro sociale, segreteria, organizzazioni benefiche o educative, arte di gruppo (musica, danza, pittura, canto)."
+  carriera: "Assistenza personale, ruoli diplomatici, lavoro sociale, segreteria, organizzazioni benefiche o educative, arte di gruppo (musica, danza, pittura, canto)."
 },
 3: {
   nome: "Il Giullare (Artista e Comunicatore)",
   sottotitolo: "Autoespressione, ottimismo, brillantezza mentale e gioia di vivere",
   introduzione: "Il Destino 3 vi invita ad abbracciare il valore della gioia, della leggerezza e del pensiero positivo. Grazie a una mente vivace e a un naturale carisma, il vostro scopo principale è comunicare, far divertire e portare entusiasmo ed energia nel mondo, esprimendo liberamente i vostri talenti creativi e intellettuali.",
-  opportunita: "Lucidità mentale acuta, brillantezza, grande socievolezza ed estro. Naturale senso dell'umorismo ed spiccata capacità di autoespressione. Mente veloce nel pianificare, analizzare e memorizzare, con forti attitudini artistiche e comunicative.",
-  sfide: "Dipendenza dal plauso altrui ed insofferenza verso la routine. Rischio di assumere un'aria di superiorità, diventando troppo critici o intolleranti verso i limiti altrui, specialmente in famiglia. Tendenza ad essere troppo teorici e poco pratici.",
+  opportunita: "Lucidità mentale acuta, brillantezza, grande socievolezza ed estro. Naturale senso dell'umorismo e spiccata capacità di autoespressione. Mente veloce nel pianificare, analizzare e memorizzare, con forti attitudini artistiche e comunicative.",
+  sfide: "Dipendenza dall'approvazione altrui ed insofferenza verso la routine. Incapacità di affronta di problemi in maniera matura. Tendenza ad essere troppo teorici e poco pratici.",
   consigliPratici: "Sviluppa sensibilità ed empatia verso i sentimenti degli altri. Evita le critiche logoranti tra le mura domestiche e coltiva la pazienza. Bilancia la tua vivacità mentale imparando ad usare l'intuito e mettendoti in gioco in modo concreto nella vita di tutti i giorni.",
   carriera: "Spettacolo, recitazione, scrittura, critica d'arte, ambiente accademico, ricerca scientifica, contabilità, programmazione, analisi di sistemi e gestione aziendale."
 },
@@ -41,7 +41,7 @@ window.DESTINO_ANIMA = {
   sottotitolo: "Stabilità, disciplina, concretezza e senso dell'ordine",
   introduzione: "Il Destino 4 vi chiama a costruire fondamenta solide per il vostro futuro attraverso la pazienza, il metodo e il rispetto delle regole. Con i piedi ben piantati a terra, il vostro scopo principale in questa vita è trasformare le idee in realtà concrete, offrendo affidabilità, struttura e supporto sistematico a voi stessi e agli altri.",
   opportunita: "Straordinaria abilità pratica, precisione ed efficienza organizzativa. Personalità affidabile, metodica, leale, paziente nei dettagli e orientata all'azione concreta. Grande manualità e spiccate capacità nella gestione della materia e del lavoro ben fatto.",
-  sfide: "Insofferenza verso la routine se nel quadro prevalgono numeri dispari. Rischio di attaccamento materiale, rigidità, stakanovismo ed eccessivo stress per ambizioni frustrate, a scapito dell'equilibrio familiare ed emotivo.",
+  sfide: "Insofferenza verso la routine se nel quadro prevalgono numeri dispari. Rischio di attaccamento materiale, rigidità, stakanovismo ed eccessivo stress dato da ambizioni frustranti, a scapito dell'equilibrio familiare ed emotivo.",
   consigliPratici: "Impara a rilassarti e stacca la spina attraverso la meditazione o il contatto con la natura (ideale una casa in campagna). Sviluppa l'intuito e non fermarti al puro guadagno economico: bilancia la praticità con l'affetto, la flessibilità mentale e la crescita spirituale.",
   carriera: "Artigianato, edilizia, architettura, ingegneria, economia e finanza, dirigenza aziendale, medicina/chiropratica, insegnamento di arti manuali o fitness, professionismo sportivo e stesura di manuali tecnici."
 },
@@ -69,7 +69,7 @@ window.DESTINO_ANIMA = {
   introduzione: "Il Destino 7 vi chiama a superare le illusioni materiali per cercare la verità profonda delle cose. Spinti da un forte spirito analitico e dal bisogno di comprendere ogni 'perché', il vostro scopo è trasformare le lezioni della vita in profonda saggezza, imparando attraverso l'esperienza diretta, la solitudine interiore e la condivisione dell'insegnamento.",
   opportunita: "Profonda forza d'animo, attitudine stoica e innata vocazione filosofica. Mente analitica, perfezionista e votata allo studio. Grande affidabilità, forte senso della giustizia e naturale predisposizione a diventare maestri ed esperti del proprio settore.",
   sfide: "Tendenza al rifiuto dei consigli altrui e insofferenza verso la disciplina imposta dall'esterno. Rischio di dover affrontare sacrifici (in salute, amore o denaro) per la costrizione di dover 'sperimentare tutto sulla propria pelle'. Possibile rigidità o ribellione.",
-  consigliPratici: "Pratica la meditazione e il distacco per connetterti al tuo intuito. Applica a te stesso la stessa disciplina che richiedi agli altri ed evita di giudicare impulsivamente le persone o il mondo degli affari. Accetta i momenti di solitudine come spazi sacri di ascolto.",
+  consigliPratici: "Pratica la meditazione e il distacco per connetterti al tuo intuito. Applica a te stesso la stessa disciplina che richiedi agli altri ed evita di giudicare impulsivamente le persone o il mondo. Accetta i momenti di solitudine come spazi sacri di ascolto.",
   carriera: "Insegnamento, ricerca scientifica, filosofia, settore legale e giudiziario, ambito spirituale e umanitario, chirurgia, falegnameria e professioni che richiedono l'uso di strumenti di precisione."
 },
 8: {
@@ -79,14 +79,14 @@ window.DESTINO_ANIMA = {
   opportunita: "Straordinaria forza di carattere, indipendenza e capacità organizzative. Naturale predisposizione per ruoli di alta responsabilità, prestigio e finanza. Forte sensibilità ed innata protezione verso le creature vulnerabili (bambini, anziani, animali).",
   sfide: "Difficoltà nell'esprimere affetto e apprezzamento, che può sfociare in freddezza o apparente indifferenza con i cari. Intolleranza alle interferenze esterne e rischio di oscillare tra severità estrema e troppa indulgenza.",
   consigliPratici: "Sforzati di abbattere le barriere emotive e fai apprezzamenti sinceri alle persone che ami. Non temere che la vulnerabilità comprometta la tua indipendenza. Usa i viaggi come strumento di crescita e applica la tua saggezza sia nel lavoro che nella vita privata.",
-  carriera: "Dirigenza aziendale, finanza, banche, Borsa, imprenditoria, marina o aviazione commerciale, turismo, recitazione, protezione degli animali ed enti benefici o assistenziali."
+  carriera: "Dirigenza aziendale, finanza, banche, imprenditoria, turismo, recitazione, protezione degli animali ed enti benefici o assistenziali."
 },
 9: {
   nome: "Il Liberatore (Ispiratore e Umanitario)",
   sottotitolo: "Idealismo, responsabilità, amore incondizionato e vocazione artistica",
   introduzione: "Il Destino 9 vi invita a guidare ed ispirare gli altri ponendo sempre l'essere umano al di sopra della materia. Dotati di profonda sensibilità e vena drammatica, il vostro scopo è risvegliare le coscienze, superare i limiti dell'ego e portare armonia nel mondo traducendo i vostri elevati ideali in azioni concrete.",
   opportunita: "Forte carisma magnetico, spiccato senso di responsabilità, estrema onestà e profondo idealismo. Innata predisposizione per l'arte drammatica, la medicina e il servizio umanitario. Straordinario dono di ispirare, ascoltare ed elevare i talenti altrui.",
-  sfide: "Difficoltà nel gestire il denaro e gli affari materiali. Rischio di profondo cinismo e delusione quando si scopre che gli altri non condividono la stessa onestà. Tendenza all'ipocrisia, all'egocentrismo o a critiche severe se dominati da ambizioni frustrate.",
+  sfide: "Difficoltà nel gestire il denaro e gli affari materiali. Rischio di profondo cinismo e delusione quando si scopre che gli altri non condividono la stessa onestà. Tendenza all'ipocrisia, all'egocentrismo o a critiche severe se dominati da ambizioni troppo elevate che se non soddisfatte portano a frustrazione.",
   consigliPratici: "Impara a tradurre l'idealismo sul piano pratico ed evita giudizi affrettati sulle persone. Coltiva la pazienza, la tenacia e impara a ridere di più per alleggerire la tua innata serietà. Avvaliti di strumenti come la numerologia per comprendere meglio te stesso e gli altri.",
   carriera: "Attività umanitarie e sociali, arte e teatro drammatico, medicina e terapie olistiche, ricerca e investigazione, istituzioni religiose, amministrazione scolastica e scientifica."
 },
@@ -104,9 +104,9 @@ window.DESTINO_ANIMA = {
   sottotitolo: "Potenziale illimitato, visione globale, leadership strategica e pragmatismo",
   introduzione: "Il Destino 22 vi affida la straordinaria missione di dare forma concreta a grandi progetti destinati al beneficio della collettività. Unendo la profonda intuizione spirituale (doppio 2) con una straordinaria forza pratica (vibrazione del 4), il vostro scopo è orchestrare e realizzare idee astratte su scala globale con efficienza e tenacia.",
   opportunita: "Apprendimento sorprendentemente rapido, eccezionali doti organizzative, leadership naturale e autocontrollo emotivo. Grande sensibilità e intuito orientati al benessere dell'umanità. Capacità di gestire enormi responsabilità rimanendo caldi, lucidi e focalizzati anche in situazioni complesse.",
-  sfide: "Tendenza al workaholism e all'ossessione per i risultati a discapito degli affetti e del relax. Rischio di cadere in un grave disadattamento, apatia o depressione se ci si lascia sviare dal materialismo e dall'egocentrismo.",
+  sfide: "Tendenza al workaholism (dipendenza dal lavoro) e all'ossessione per i risultati a discapito degli affetti e del relax. Rischio di cadere in un grave disadattamento, apatia o depressione se ci si lascia sviare dal materialismo e dall'egocentrismo.",
   consigliPratici: "Mantieni un rigoroso equilibrio tra lavoro e vita privata dedicando spazio all'arte, alla musica e alla danza per sciogliere le tensioni emotive. Continua ad investire nella tua formazione interiore e accetta il supporto pratico altrui senza voler controllare ogni cosa da solo.",
-  carriera: "Leadership ed alta dirigenza aziendale, politica e diplomazia, regia, grandi opere umanitarie o culturali, architettura e ingegneria, informatica e tecnologia avanzata, insegnamento e scrittura."
+  carriera: "Leadership nell'alta dirigenza aziendale, politica e diplomazia, regia, grandi opere umanitarie o culturali, architettura e ingegneria, informatica e tecnologia avanzata, insegnamento e scrittura."
 },
 33: {
   nome: "Il Maestro (Guida Spirituale e Amore Cristico)",
@@ -272,10 +272,10 @@ anima: {
   nome: "Il Maestro (L'Anelito alla Compassione Incondizionata e alla Redenzione dell'Amore)",
   sottotitolo: "Spinta alla vibrazione cristica, alla coerenza spirituale e alla comunione profonda",
   introduzione: "Nel profondo dell'Anima, il Numero Maestro 33 (chiamato anche 'Vibrazione di Cristo') aspira all'unione sacra con il Verbo/Logos per mezzo dell'amore assoluto. È la spinta mistica a calarsi nel dolore dell'umanità e ad agire come specchio di luce, guidando gli altri con l'esempio verso la soglia della propria sapienza interiore.",
-  opportunita: "Immensa capacita di immedesimazione ed empatia senza giudizio, carisma spirituale ed educativo, naturale inclinazione alla comunione con il Sé (Brahman) e facoltà di compiere 'miracoli' tramite il salto quantico della fede pura.",
+  opportunita: "Immensa capacità di immedesimazione ed empatia senza giudizio, carisma spirituale ed educativo, naturale inclinazione alla comunione con il Sé (Brahman) e facoltà di compiere 'miracoli' tramite il salto quantico della fede pura.",
   sfide: "La caduta nella 'psicopatologia del sublime' (caricature messianiche o moralismo retorico), le trappole del masochismo e del martirio personale, e il rischio opposto dell'orgoglio spirituale o presunzione di avere sempre la verità.",
   consigliPratici: "Pratica l'umiltà come primo gradino per la conoscenza vera e accogli ogni lezione di vita senza rigidità. Ricorda di non disperderti nel sacrificio di te stesso: l'amore autentico include anche il rispetto per il tuo tempio interiore.",
-  carriera: "Guida e insegnamento spirituale, aiuto ed educazione di categorie vulnerabili (assistenza sociale, psicologia del profondo, filantropia), leadership olistica e caritatevole, e percorsi di consapevolezza orientati al risveglio delle coscienze."
+  carriera: "Guida e insegnamento spirituale, aiuto ed educazione di categorie vulnerabili (assistenza sociale, psicologica, filantropia), leadership olistica e caritatevole, e percorsi di consapevolezza orientati al risveglio delle coscienze."
 },
 44: {
   nome: "Lo Sciamano (L'Anelito al Ripristino dell'Equilibrio e alla Guarigione della Terra)",
@@ -302,13 +302,13 @@ anima: {
   opportunita: "Elevata sensibilità ed empatia magnetica nelle relazioni, naturale capacità di godere della bellezza e della vita senza colpa, e intuito sottile nell'armonizzare le polarità della materia e dello spirito.",
   sfide: "La tentazione di cedere all'indigestione sensoriale o alla frenesia per paura di 'perdersi qualcosa', il rischio di dipendenze emotive/sessuali e la scissione interiore tra il bisogno d'amore e la ricerca del piacere puro.",
   consigliPratici: "Vivi ogni esperienza con 'totalità' evitando la fretta e l'accumulo di stimoli. Nutri la tua mente e il tuo corpo solo con energie che sostengono la tua crescita e pratica ogni sera il ringraziamento per i doni ricevuti.",
-  carriera: "Arti espressive e sensoria (musica, danza, pittura), percorsi di benessere olistico e tantra, relazioni pubbliche, mediazione affettiva/di coppia e ogni professione che richieda magnetismo e sensibilità emotiva."
+  carriera: "Arti espressive e sensorie (musica, danza, pittura), percorsi di benessere olistico e tantra, relazioni pubbliche, mediazione affettiva/di coppia e ogni professione che richieda magnetismo e sensibilità emotiva."
 },
 16: {
   nome: "Il Perfezionista (La Prova Karmica della Mente e della Caduta dell'Ego)",
   sottotitolo: "Spinta al bilanciamento tra mente e cuore, all'umiltà e all'integrazione dell'Ombra",
   introduzione: "Nel profondo dell'Anima, il Numero Karmico 16 affronta la prova del regno mentale e della presunzione dell'Io. È l'anelito a superare il perfezionismo nevrotico e la spinta all'assolutismo, comprendendo che la vera conoscenza nasce dalla sintesi tra l'intelletto e la compassione del cuore, radicata nella terra.",
-  opportunita: "Elevate capacità analitiche e intuitive, potenziale di profonda rinascita dopo il crollo delle illusioni egoiche, e naturale predisposizione al risveglio spirituale attraverso la via dell'umiltà.",
+  opportunita: "Elevate capacità analitiche e intuitive, potenziale capacità di profonda rinascita dopo il crollo delle illusioni egoiche, e naturale predisposizione al risveglio spirituale attraverso la via dell'umiltà.",
   sfide: "La tentazione di isolarsi nell'orgoglio o nella ricerca di una perfezione rigida che nega la vita, l'alternanza tra deliri di onnipotenza e senso di impotenza, e il rischio di perdere il contatto con l'armonia relazionale per voler 'avere sempre ragione'.",
   consigliPratici: "Pratica la tenerezza verso il tuo bambino interiore ed evita di rimandare la felicità al raggiungimento di un'ideale perfezione. Sintonizzati sulle affinità con gli altri anziché sulle differenze e mantieni il radicamento fisico con lunghe passeggiate nella natura.",
   carriera: "Percorsi di ricerca filosofica o spirituale, psicologia e integrazione dell'Ombra, architettura o ristrutturazione trasformativa, e ogni ambito professionale che richieda discernimento analitico unito a una guida etica ed empatica."
@@ -317,7 +317,7 @@ anima: {
   nome: "Il Condottiero (La Prova Karmica dell'Ego e dell'Azione Ispirata)",
   sottotitolo: "Spinta alla resa alla volontà divina, al servizio disinteressato e al distacco dai risultati",
   introduzione: "Nel profondo dell'Anima, il Numero Karmico 19 affronta la prova finale del viaggio dell'Eroe: il superamento delle pretese dell'ego. È l'anelito spirituale a porsi al servizio dell'umanità, apprendendo l'arte del 'fare senza fare' e agendo non per ambizione o ansia da prestazione, ma come strumento dell'amore universale e della volontà cosmica.",
-  opportunita: "Straordinaria forza di visione e leadership etica, capacita di agire con totale determinazione ed efficacia rimanendo centrato nel Sé, e potenziale di profonda trasformazione spirituale attraverso il servizio.",
+  opportunita: "Straordinaria forza di visione e leadership etica, capacità di agire con totale determinazione ed efficacia rimanendo centrato nel Sé, e potenziale di profonda trasformazione spirituale attraverso il servizio.",
   sfide: "La trappola dell'orgoglio o della falsa modestia (l'ego che si maschera da santità), la frustrazione legata al timore dell'insuccesso o all'attaccamento ai risultati, e la sofferenza generata dal conflitto tra le leggi dell'Io e la voce del cuore.",
   consigliPratici: "Assicurati che le tue azioni nascano dalla gioia interiore e non dal solo dovere mentale. Quando ti senti in stallo, medita ed eleva la prospettiva per allinearti alla volontà del cielo, lasciando andare l'attaccamento a vittoria e sconfitta.",
   carriera: "Leadership sociale, etica e spirituale, guida di progetti filantropici o comunitari ad ampio raggio, insegnamento orientato alla crescita personale e ogni ruolo di guida in cui il coraggio individuale si traduce in beneficio collettivo."
@@ -572,9 +572,9 @@ anima: {
   carriera: "Guida spirituale o filosofica, ricerca d'avanguardia, counseling e discipline olistiche, invenzione tecnologica o artistica, psicologia profonda e contesti di innovazione ideativa."
 },
 22: {
-  nome: "Il Creatore (La Quintessenza del Architetto Cosmico)",
+  nome: "Il Creatore (La Quintessenza dell'Architetto Cosmico)",
   sottotitolo: "Integrazione della grande manifestazione, maestria di struttura, visione globale e concretezza",
-  introduzione: "Quando numero del Destino e numero dell'Io convergono nella Quintessenza 22, il punto d'equilibrio e di sintesi si trova nell'Archetipo del Creatore (o Mastro Costruttore). Questa frequenza unisce la grande intuizione spirituale con una capacità pratica fuori dal comune. La centratura si ottiene traducendo ideali elevati e progetti di vasta portata in strutture concrete capaci di portare beneficio a un'intera comunità o sistema.",
+  introduzione: "Quando numero del Destino e numero dell'Io convergono nella Quintessenza 22, il punto d'equilibrio e di sintesi si trova nell'Archetipo del Creatore. Questa frequenza unisce la grande intuizione spirituale con una capacità pratica fuori dal comune. La centratura si ottiene traducendo ideali elevati e progetti di vasta portata in strutture concrete capaci di portare beneficio a un'intera comunità o sistema.",
   opportunita: "Geniale visione sistemica, straordinaria efficienza realizzativa, talento nel combinare utopia e pragmatismo, e spiccata attitudine alla leadership su progetti complessi a lungo termine.",
   sfide: "Rischio di cadere in un perfezionismo patologico, sovraccarico di responsabilità, stress da controllo o scivolamento nelle ombre della rigidità del numero base 4 di fronte al timore del fallimento.",
   consigliPratici: "Fai un passo alla volta: applica la tua immensa visione ideale a tappe concrete e pratiche. Non caricare sulle tue sole spalle il peso dell'opera intera e impara a delegare con fiducia.",
