@@ -312,19 +312,19 @@ if (document.getElementById('descGiornoIsolato') && sorgenteTesti && sorgenteTes
         </div>
     `;
 }
-            if (document.getElementById('numCammino')) document.getElementById('numCammino').innerText = format(destino);
-            if (document.getElementById('descCammino')) document.getElementById('descCammino').innerHTML = compilaSchedaSicura(destino);
-            
-            if (document.getElementById('numAnnoPers')) document.getElementById('numAnnoPers').innerText = format(annoPersonale);
-            if (document.getElementById('descAnnoPers')) document.getElementById('descAnnoPers').innerHTML = compilaSchedaSicura(annoPersonale);
-            
-            if (document.getElementById('numGiornoPers')) document.getElementById('numGiornoPers').innerText = format(giornoPersonale);
-            if (document.getElementById('descGiornoPers')) document.getElementById('descGiornoPers').innerHTML = compilaSchedaSicura(giornoPersonale);
+           if (document.getElementById('numCammino')) document.getElementById('numCammino').innerText = format(destino);
+if (document.getElementById('descCammino')) document.getElementById('descCammino').innerHTML = compilaSchedaSicura(destino);
 
-            const maestriEKarmiciValidi = [11, 22, 13, 14, 16, 19];
+if (document.getElementById('numAnnoPers')) document.getElementById('numAnnoPers').innerText = format(annoPersonale);
+if (document.getElementById('descAnnoPers')) document.getElementById('descAnnoPers').innerHTML = compilaSchedaSicura(annoPersonale);
 
-const valDestinoCiclo = maestriEKarmiciValidi.includes(destino) 
-    ? destino 
+if (document.getElementById('numGiornoPers')) document.getElementById('numGiornoPers').innerText = format(giornoPersonale);
+if (document.getElementById('descGiornoPers')) document.getElementById('descGiornoPers').innerHTML = compilaSchedaSicura(giornoPersonale);
+
+const maestriEKarmiciValidi = [11, 22, 13, 14, 16, 19];
+
+const valDestinoCiclo = maestriEKarmiciValidi.includes(destino)
+    ? destino
     : riduciMonocifraStretta(destino);
 
 const fineC1 = 36 - valDestinoCiclo;
@@ -353,7 +353,6 @@ if (document.getElementById('descCicloConc')) {
     const elC3 = document.getElementById('descCicloConc');
     elC3.innerHTML = compilaSchedaSicura(cConc);
 }
-
 // ============================================================================
 // ANNO PERSONALE (RENDERING ANTEPRIMA E MODALE UNIFICATA)
 // ============================================================================

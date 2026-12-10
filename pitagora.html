@@ -2206,32 +2206,37 @@ function compilaSchedaSicura(valore) {
     let nomeGrezzo = d ? (d.nome || '') : `${valStr}`;
     let titolo = d ? (d.titolo || d.sottotitolo || '') : '';
 
-    // 2. Elimina prefissi "Archetipo:" doppi
-    nomeGrezzo = nomeGrezzo.replace(/^Archetipo:\s*/i, '').replace(/^Archetipo\s*/i, '').trim();
+    // 2. Elimina prefissi "Archetipo:" o "Archetipo 3:" e separa eventuale parentesi
+    let nomePulito = nomeGrezzo
+        .replace(/^Archetipo(?:\s+\d+)?\s*:\s*/i, '')
+        .replace(/^Archetipo\s*/i, '')
+        .trim();
 
-    // 3. Estrae sempre il sottotitolo tra parentesi se presente nel nome
-    if (nomeGrezzo.includes('(')) {
-        let parti = nomeGrezzo.split('(');
-        nomeGrezzo = parti[0].trim();
+    if (nomePulito.includes('(')) {
+        let parti = nomePulito.split('(');
+        nomePulito = parti[0].trim();
         if (!titolo) {
             titolo = parti[1].replace(')', '').trim();
         }
     }
 
-    if (!isNaN(nomeGrezzo)) nomeGrezzo = `Numero ${nomeGrezzo}`;
+    if (!isNaN(nomePulito)) nomePulito = `Numero ${nomePulito}`;
 
-    // 4. Se la funzione originale nel tuo file restituisce ancora <span class="info-responso">, 
-    // garantiamo che ci sia sempre un <br> prima della parentesi:
-    let testoConBr = titolo ? `<br><span class="sottotitolo-archetipo" style="display: block !important; text-align: center !important; font-weight: normal !important; font-size: 0.9em !important; margin-top: 3px !important; color: #ebd197 !important;">(${titolo})</span>` : '';
+    // Titolo completo per la modale (con parentesi se presente)
+    let titoloCompletoModale = titolo ? `${nomePulito} (${titolo})` : nomePulito;
 
     return `
-        <div class="anteprima-card" style="text-align: center !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; width: 100% !important;">
-            <img src="carte/${numOriginale}.png" alt="${nomeGrezzo}" class="img-carta" onerror="this.style.display='none';" style="margin: 10px auto !important; display: block !important;">
-            <h4 class="titolo-archetipo" style="text-align: center !important; margin: 8px 0 4px 0 !important; color: #ebd197 !important; font-style: normal !important; font-weight: 600 !important; font-size: 15px !important; width: 100% !important; display: block !important;">
-                Archetipo: ${nomeGrezzo}
-                ${testoConBr}
-            </h4>
-            <span style="font-size: 12px !important; opacity: 0.6 !important; margin-top: 4px !important; display: block !important; text-align: center !important;">➔ Clicca qui per leggere l'analisi completa</span>
+        <div class="anteprima-card">
+            <img src="carte/${numOriginale}.png" alt="${nomePulito}" class="img-carta" onerror="this.style.display='none';">
+            <h4 class="titolo-archetipo">${nomePulito}</h4>
+            <p class="testo-clicca">➔ Clicca qui per leggere l'analisi completa</p>
+
+            <div class="testo-segreto" style="display:none;">
+                <div style="text-align: center; margin-bottom: 15px;">
+                    <img src="carte/${numOriginale}.png" alt="${titoloCompletoModale}" onerror="this.style.display='none';" style="width: 130px; max-width: 50%; height: auto; border-radius: 10px;">
+                </div>
+                <h3 class="archetipo-nome">${titoloCompletoModale}</h3>
+            </div>
         </div>
     `;
 }
