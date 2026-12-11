@@ -278,7 +278,7 @@ if (document.getElementById('descGiornoIsolato') && sorgenteTesti && sorgenteTes
         <div class="anteprima-card" onclick="apriApprofondimento(this, 'giorno')">
             <img src="carte/${numeroCarta}.png" alt="${archetipoG}" class="img-carta" onerror="this.style.display='none';">
             <h4 class="titolo-archetipo">${archetipoGBreve}</h4>
-            <p class="testo-clicca">➔ Clicca qui per leggere l'analisi completa</p>
+            
             
             <div class="testo-segreto" style="display:none;">
                 <div style="text-align: center; margin-bottom: 20px;">
@@ -377,7 +377,7 @@ if (document.getElementById('descAnnoPers')) {
             <div class="anteprima-card" onclick="apriApprofondimento(this, 'anno')">
                 <img src="carte/${annoPersonale}.png" alt="${archetipoAP}" class="img-carta" onerror="this.style.display='none';">
                 <h4 class="titolo-archetipo">${archetipoAPBreve}</h4>
-                <p class="testo-clicca">➔ Clicca qui per leggere l'analisi completa</p>
+        
                 
                 <div class="testo-segreto" style="display:none;">
                     <div style="text-align: center; margin-bottom: 20px;">
@@ -428,33 +428,30 @@ if (document.getElementById('descAnnoPers')) {
     }
 }
 
-// FORZATURA RENDERING GIORNO PERSONALE
+// ==========================================
+// GIORNO PERSONALE (ANTEPRIMA)
+// ==========================================
 const numGP = parseInt(giornoPersonale, 10);
-
-if (document.getElementById('numGiornoPers')) {
+if (document.getElementById('numGiornoPers') && !isNaN(numGP)) {
     document.getElementById('numGiornoPers').innerText = numGP;
 }
-
-const mappaGiorniGP = (window.TESTI_PITAGORA || TESTI_PITAGORA)?.giornoPersonale || 
-                      (window.TESTI_PITAGORA || TESTI_PITAGORA)?.GIORNI_PERSONALI;
-
-// Cerchiamo sia come numero che come stringa per sicurezza
+const mappaGiorniGP = (window.TESTI_PITAGORA || (typeof TESTI_PITAGORA !== 'undefined' ? TESTI_PITAGORA : null))?.giornoPersonale ||
+                      (window.TESTI_PITAGORA || (typeof TESTI_PITAGORA !== 'undefined' ? TESTI_PITAGORA : null))?.GIORNI_PERSONALI;
 const datiGP = mappaGiorniGP ? (mappaGiorniGP[numGP] || mappaGiorniGP[String(numGP)]) : null;
-
 if (document.getElementById('descGiornoPers') && datiGP) {
-    const archetipoGP = datiGP.archetipo || "";
-    const archetipoGPFormattato = (archetipoGP || '').replace(/\s*\(/, '<br>(');
-
+    const archetipoGP = datiGP.archetipo || datiGP.nome || "";
+    const archetipoGPBreve = archetipoGP
+        .replace(/\s*\([^)]*\)/g, '')
+        .replace(/^Archetipo(?:\s+\d+)?\s*:\s*/i, '')
+        .trim();
     document.getElementById('descGiornoPers').innerHTML = `
-        <div class="anteprima-card" onclick="apriModalGiornoPersonale(${numGP})">
-            <img src="carte/${numGP}.png" alt="${archetipoGP}" class="img-carta" onerror="this.style.display='none';">
-            <h4 class="titolo-archetipo">${archetipoGPFormattato}</h4>
-            <p class="testo-clicca">➔ Clicca qui per leggere l'analisi completa</p>
+        <div class="anteprima-card" onclick="event.stopPropagation(); apriModalGiornoPersonale(${numGP});">
+            <img src="carte/${numGP}.png" alt="${archetipoGPBreve}" class="img-carta" onerror="this.style.display='none';">
+            <div class="card-testi-col">
+                <h4 class="titolo-archetipo">${archetipoGPBreve}</h4>
+            </div>
         </div>
     `;
-} else if (document.getElementById('descGiornoPers')) {
-    // Se finisce qui, significa che i dati non sono stati trovati nell'oggetto!
-    console.error("Dati non trovati in mappaGiorniGP per il giorno:", numGP, mappaGiorniGP);
 }
 
 // ============================================================================
@@ -539,45 +536,35 @@ function apriModalGiornoPersonale(giorno) {
 }
 window.apriModalGiornoPersonale = apriModalGiornoPersonale;
 
-// ============================================================================
-// RENDERING ANTEPRIMA NUMERO DEL DESTINO
-// ============================================================================
+// ==========================================
+// DESTINO (ANTEPRIMA)
+// ==========================================
 let numDestinoVal = 0;
-
 if (typeof numeroDestino !== 'undefined' && numeroDestino) {
-    numDestinoVal = parseInt(numeroDestino, 10);
+    numDestinoVal = parseInt(String(numeroDestino).split('/')[0], 10);
 } else if (window.numeroDestino) {
-    numDestinoVal = parseInt(window.numeroDestino, 10);
-} else if (document.getElementById('numCammino') && document.getElementById('numCammino').innerText) {
-    numDestinoVal = parseInt(document.getElementById('numCammino').innerText, 10);
+    numDestinoVal = parseInt(String(window.numeroDestino).split('/')[0], 10);
+} else if (destino) {
+    numDestinoVal = parseInt(String(destino).split('/')[0], 10);
+} else if (document.getElementById('numCammino')?.innerText) {
+    numDestinoVal = parseInt(document.getElementById('numCammino').innerText.split('/')[0], 10);
 }
 
 if (numDestinoVal && !isNaN(numDestinoVal)) {
-
-    // 1. Aggiorna il numero in alto nella card
-    if (document.getElementById('numCammino')) {
-        document.getElementById('numCammino').innerText = numDestinoVal;
-    }
-
-    // 2. Recupero sorgente dati (priorità assoluta a DESTINO_ANIMA)
-    const mappaDestino = window.DESTINO_ANIMA?.destino || 
-                         (window.TESTI_PITAGORA || TESTI_PITAGORA)?.destino;
-
+    const mappaDestino = window.DESTINO_ANIMA?.destino || (window.TESTI_PITAGORA || (typeof TESTI_PITAGORA !== 'undefined' ? TESTI_PITAGORA : null))?.destino;
     const datiDestino = mappaDestino ? (mappaDestino[numDestinoVal] || mappaDestino[String(numDestinoVal)]) : null;
-
-    // 3. Iniezione dell'anteprima cliccabile dentro descCammino
     if (document.getElementById('descCammino') && datiDestino) {
         const nomeDestino = datiDestino.nome || "";
         const nomeBreveDestino = nomeDestino
             .replace(/\s*\([^)]*\)/g, '')
-            .replace(/^Archetipo:\s*/i, '')
+            .replace(/^Archetipo(?:\s+\d+)?\s*:\s*/i, '')
             .trim();
-
         document.getElementById('descCammino').innerHTML = `
-            <div class="anteprima-card" onclick="apriModalDestino(${numDestinoVal})">
-                <img src="carte/${numDestinoVal}.png" alt="${nomeDestino}" class="img-carta" onerror="this.style.display='none';">
-                <h4 class="titolo-archetipo">${nomeBreveDestino}</h4>
-                <p class="testo-clicca">➔ Clicca qui per leggere l'analisi completa</p>
+            <div class="anteprima-card" onclick="event.stopPropagation(); apriModalDestino(${numDestinoVal});">
+                <img src="carte/${numDestinoVal}.png" alt="${nomeBreveDestino}" class="img-carta" onerror="this.style.display='none';">
+                <div class="card-testi-col">
+                    <h4 class="titolo-archetipo">${nomeBreveDestino}</h4>
+                </div>
             </div>
         `;
     }
@@ -667,50 +654,39 @@ function apriModalDestino(numero) {
 }
 window.apriModalDestino = apriModalDestino;
 
-// ============================================================================
-// RENDERING ANTEPRIMA NUMERO DELL'ANIMA
-// ============================================================================
+// ==========================================
+// ANIMA (ANTEPRIMA)
+// ==========================================
 let numAnimaVal = 0;
-
 if (typeof numeroAnima !== 'undefined' && numeroAnima) {
-    numAnimaVal = parseInt(numeroAnima, 10);
+    numAnimaVal = parseInt(String(numeroAnima).split('/')[0], 10);
 } else if (window.numeroAnima) {
-    numAnimaVal = parseInt(window.numeroAnima, 10);
-} else if (document.getElementById('numAnima') && document.getElementById('numAnima').innerText) {
-    numAnimaVal = parseInt(document.getElementById('numAnima').innerText, 10);
+    numAnimaVal = parseInt(String(window.numeroAnima).split('/')[0], 10);
+} else if (datiTesto?.anima) {
+    numAnimaVal = parseInt(String(datiTesto.anima).split('/')[0], 10);
+} else if (document.getElementById('numAnima')?.innerText) {
+    numAnimaVal = parseInt(document.getElementById('numAnima').innerText.split('/')[0], 10);
 }
 
 if (numAnimaVal && !isNaN(numAnimaVal)) {
-
-    // 1. Aggiorna il numero nella card dell'Anima (se presente l'elemento DOM)
-    if (document.getElementById('numAnima')) {
-        document.getElementById('numAnima').innerText = numAnimaVal;
-    }
-
-    // 2. Recupero sorgente dati dal ramo .anima (priorità a DESTINO_ANIMA)
-    const mappaAnima = window.DESTINO_ANIMA?.anima || 
-                       (window.TESTI_PITAGORA || TESTI_PITAGORA)?.anima;
-
+    const mappaAnima = window.DESTINO_ANIMA?.anima || (window.TESTI_PITAGORA || (typeof TESTI_PITAGORA !== 'undefined' ? TESTI_PITAGORA : null))?.anima;
     const datiAnima = mappaAnima ? (mappaAnima[numAnimaVal] || mappaAnima[String(numAnimaVal)]) : null;
-
-    // 3. Iniezione dell'anteprima cliccabile dentro descAnima
     if (document.getElementById('descAnima') && datiAnima) {
         const nomeAnima = datiAnima.nome || "";
         const nomeBreveAnima = nomeAnima
             .replace(/\s*\([^)]*\)/g, '')
-            .replace(/^Archetipo:\s*/i, '')
+            .replace(/^Archetipo(?:\s+\d+)?\s*:\s*/i, '')
             .trim();
-
         document.getElementById('descAnima').innerHTML = `
-            <div class="anteprima-card" onclick="apriModalAnima(${numAnimaVal})">
-                <img src="carte/${numAnimaVal}.png" alt="${nomeAnima}" class="img-carta" onerror="this.style.display='none';">
-                <h4 class="titolo-archetipo">${nomeBreveAnima}</h4>
-                <p class="testo-clicca">➔ Clicca qui per leggere l'analisi completa</p>
+            <div class="anteprima-card" onclick="event.stopPropagation(); apriModalAnima(${numAnimaVal});">
+                <img src="carte/${numAnimaVal}.png" alt="${nomeBreveAnima}" class="img-carta" onerror="this.style.display='none';">
+                <div class="card-testi-col">
+                    <h4 class="titolo-archetipo">${nomeBreveAnima}</h4>
+                </div>
             </div>
         `;
     }
 }
-
 // ============================================================================
 // NUMERO DELL'ANIMA (FUNZIONE MODALE)
 // ============================================================================
@@ -795,45 +771,35 @@ function apriModalAnima(numero) {
 }
 window.apriModalAnima = apriModalAnima;
 
-// ============================================================================
-// RENDERING ANTEPRIMA NUMERO DELLA PERSONA (IO/MASCHERA)
-// ============================================================================
+// ==========================================
+// PERSONA (ANTEPRIMA)
+// ==========================================
 let numPersonaVal = 0;
-
 if (typeof numeroPersona !== 'undefined' && numeroPersona) {
-    numPersonaVal = parseInt(numeroPersona, 10);
+    numPersonaVal = parseInt(String(numeroPersona).split('/')[0], 10);
 } else if (window.numeroPersona) {
-    numPersonaVal = parseInt(window.numeroPersona, 10);
-} else if (document.getElementById('numPersona') && document.getElementById('numPersona').innerText) {
-    numPersonaVal = parseInt(document.getElementById('numPersona').innerText, 10);
+    numPersonaVal = parseInt(String(window.numeroPersona).split('/')[0], 10);
+} else if (datiTesto?.persona) {
+    numPersonaVal = parseInt(String(datiTesto.persona).split('/')[0], 10);
+} else if (document.getElementById('numPersona')?.innerText) {
+    numPersonaVal = parseInt(document.getElementById('numPersona').innerText.split('/')[0], 10);
 }
 
 if (numPersonaVal && !isNaN(numPersonaVal)) {
-
-    // 1. Aggiorna il numero nella card della Persona (se presente l'elemento DOM)
-    if (document.getElementById('numPersona')) {
-        document.getElementById('numPersona').innerText = numPersonaVal;
-    }
-
-    // 2. Recupero sorgente dati dal ramo .persona (priorità a DESTINO_ANIMA)
-    const mappaPersona = window.DESTINO_ANIMA?.persona || 
-                         (window.TESTI_PITAGORA || TESTI_PITAGORA)?.persona;
-
+    const mappaPersona = window.DESTINO_ANIMA?.persona || (window.TESTI_PITAGORA || (typeof TESTI_PITAGORA !== 'undefined' ? TESTI_PITAGORA : null))?.persona;
     const datiPersona = mappaPersona ? (mappaPersona[numPersonaVal] || mappaPersona[String(numPersonaVal)]) : null;
-
-    // 3. Iniezione dell'anteprima cliccabile dentro descPersona
     if (document.getElementById('descPersona') && datiPersona) {
         const nomePersona = datiPersona.nome || "";
         const nomeBrevePersona = nomePersona
             .replace(/\s*\([^)]*\)/g, '')
-            .replace(/^Archetipo:\s*/i, '')
+            .replace(/^Archetipo(?:\s+\d+)?\s*:\s*/i, '')
             .trim();
-
         document.getElementById('descPersona').innerHTML = `
-            <div class="anteprima-card" onclick="apriModalPersona(${numPersonaVal})">
-                <img src="carte/${numPersonaVal}.png" alt="${nomePersona}" class="img-carta" onerror="this.style.display='none';">
-                <h4 class="titolo-archetipo">${nomeBrevePersona}</h4>
-                <p class="testo-clicca">➔ Clicca qui per leggere l'analisi completa</p>
+            <div class="anteprima-card" onclick="event.stopPropagation(); apriModalPersona(${numPersonaVal});">
+                <img src="carte/${numPersonaVal}.png" alt="${nomeBrevePersona}" class="img-carta" onerror="this.style.display='none';">
+                <div class="card-testi-col">
+                    <h4 class="titolo-archetipo">${nomeBrevePersona}</h4>
+                </div>
             </div>
         `;
     }
@@ -966,7 +932,7 @@ if (numQuintessenzaVal && !isNaN(numQuintessenzaVal)) {
             <div class="anteprima-card" onclick="event.stopPropagation(); apriModalQuintessenza(${numQuintessenzaVal});" style="cursor:pointer;">
                 <img src="carte/${numQuintessenzaVal}.png" alt="${nomeQuintessenza}" class="img-carta" onerror="this.style.display='none';">
                 <h4 class="titolo-archetipo">${nomeFormattato}</h4>
-                <p class="testo-clicca">➔ Clicca qui per leggere l'analisi completa</p>
+                
             </div>
         `;
     }
@@ -1436,7 +1402,7 @@ window.aggiornaGraficaOmbre = function(oGiov, oMat, oPrinc) {
                          alt="Ombra ${ombra.valore}" 
                          class="img-carta">
                     <h4 class="titolo-archetipo">Archetipo: ${etichettaFormattata}</h4>
-                    <p class="testo-clicca">➔ Clicca qui per leggere l'analisi completa</p>
+                    
                 </div>
 
                 <div class="testo-segreto" style="display: none;">

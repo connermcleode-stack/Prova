@@ -928,6 +928,206 @@ p.testo-clicca {
     max-width: 100% !important;
     margin-top: 2px !important;
 }
+/* ============================================================================
+   LAYOUT ORIZZONTALE UNIFICATO PER TUTTE LE SEZIONI (STILE SCHEDE DI RIFERIMENTO)
+   ============================================================================ */
+.card {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 12px 14px !important;
+    overflow: hidden !important;
+}
+
+/* Colonna sinistra: etichetta sopra e cerchio numero sotto */
+.card-header-flex {
+    flex: 0 0 82px !important;
+    width: 82px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    text-align: center !important;
+    margin-bottom: 0 !important;
+}
+
+.card-header-flex h3,
+.card h3 {
+    margin: 0 !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.6px !important;
+    text-transform: uppercase !important;
+    text-align: center !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+}
+
+.card .numero-evidenziato {
+    order: 1 !important;
+    margin: 0 auto !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    border-radius: 50% !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    background: rgba(12, 49, 111, 0.55) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    flex-shrink: 0 !important;
+}
+
+/* Blocco centrale + destra: carta a sinistra, testi impilati a destra */
+.card .card-body-destra {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 4px !important;
+}
+
+.card .anteprima-card,
+.card .scheda-preview,
+.card .ns-level-container,
+.card .card-cliccabile {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-align: left !important;
+}
+
+.card .carte-mini-container {
+    margin: 0 !important;
+    gap: 0 !important;
+    justify-content: flex-start !important;
+    flex-shrink: 0 !important;
+}
+
+.card .img-carta,
+.card .mini-carta-archetipo {
+    width: 48px !important;
+    min-width: 48px !important;
+    height: 72px !important;
+    object-fit: cover !important;
+    border-radius: 6px !important;
+    border: 1px solid rgba(212, 175, 55, 0.35) !important;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45) !important;
+    flex-shrink: 0 !important;
+}
+
+.card .card-testi-col,
+.card .anteprima-card > div:not(.testo-segreto):not(.carte-mini-container),
+.card .scheda-preview > div:not(.testo-segreto) {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+}
+
+.card .titolo-archetipo,
+.card .archetipo-nome,
+.card .info-responso,
+.card .anteprima-card h4 {
+    color: #ebd197 !important;
+    font-style: normal !important;
+    font-weight: 600 !important;
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+    text-align: left !important;
+    width: 100% !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+}
+
+/* Sottotitolo / età / impronta sotto il nome dell'archetipo */
+.card .card-sottotitolo,
+.card .sottotitolo-archetipo {
+    display: block !important;
+    width: 100% !important;
+    margin: 2px 0 0 0 !important;
+    padding: 0 !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.25 !important;
+    color: #a69f95 !important;
+    text-align: left !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+}
+
+/* Nasconde eventuali inviti al clic residui nell'anteprima */
+.card .testo-clicca,
+p.testo-clicca {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    .card {
+        gap: 8px !important;
+        padding: 10px !important;
+    }
+
+    .card-header-flex {
+        flex: 0 0 68px !important;
+        width: 68px !important;
+        gap: 6px !important;
+    }
+
+    .card-header-flex h3,
+    .card h3 {
+        font-size: 10px !important;
+    }
+
+    .card .numero-evidenziato {
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+        font-size: 14px !important;
+    }
+
+    .card .img-carta,
+    .card .mini-carta-archetipo {
+        width: 42px !important;
+        min-width: 42px !important;
+        height: 64px !important;
+    }
+
+    .card .titolo-archetipo,
+    .card .archetipo-nome,
+    .card .info-responso,
+    .card .anteprima-card h4 {
+        font-size: 14px !important;
+    }
+
+    .card .card-sottotitolo {
+        font-size: 11.5px !important;
+    }
+}
+
+
     </style> 
 
     <script>
@@ -1040,191 +1240,207 @@ p.testo-clicca {
         </div>
         
         <div id="risultati" class="risultati">
-            <div id="bloccoAnagrafica" style="display:none;">
-    <div class="sezione-titolo" style="color: #8e7355; border-bottom-color: #d4e6f1; text-align: center; margin-top: 40px;">I Numeri Fondamentali</div>
-    <div class="grid-cards">
-        <!-- Card Anima Aggiornata -->
-        <div class="card" style="border-left-color: #8e7355;">
-            <div class="card-header-flex">
-                <h3>Anima <span class="sottotitolo-archetipo">(Chi sei dentro)</span></h3>
-                <div id="numAnima" class="numero-evidenziato" style="color: #8e7355;"></div>
+    <div id="bloccoAnagrafica" style="display:none;">
+        <div class="sezione-titolo" style="color: #8e7355; border-bottom-color: #d4e6f1; text-align: center; margin-top: 40px;">I Numeri Fondamentali</div>
+        <div class="grid-cards">
+            <div class="card" style="border-left-color: #8e7355;" onclick="apriApprofondimento(this)">
+                <div class="card-header-flex">
+                    <h3>Anima</h3>
+                    <div id="numAnima" class="numero-evidenziato" style="color: #8e7355;"></div>
+                </div>
+                <div class="card-body-destra">
+                    <div id="descAnima"></div>
+                </div>
             </div>
-            <div id="descAnima"></div>
+            <div class="card" style="border-left-color: #8e7355;" onclick="apriApprofondimento(this)">
+                <div class="card-header-flex">
+                    <h3>Persona</h3>
+                    <div id="numPersona" class="numero-evidenziato" style="color: #8e7355;"></div>
+                </div>
+                <div class="card-body-destra">
+                    <div id="descPersona"></div>
+                </div>
+            </div>
+            <div class="card" style="border-left-color: #8e7355;" onclick="apriApprofondimento(this)">
+                <div class="card-header-flex">
+                    <h3>Io</h3>
+                    <div id="numEspressione" class="numero-evidenziato" style="color: #8e7355;"></div>
+                </div>
+                <div class="card-body-destra">
+                    <div id="descEspressione"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="bloccoData" style="display:none;">
+        <div class="sezione-titolo" style="color: #e67e22; border-bottom-color: #d4e6f1; text-align: center; margin-top: 40px;">Destino e Carattere</div>
+        <div class="grid-cards">
+            <div class="card" style="border-left-color: #e67e22;" onclick="apriApprofondimento(this)">
+                <div class="card-header-flex">
+                    <h3>Giorno di Nascita</h3>
+                    <div id="numGiornoIsolato" class="numero-evidenziato" style="color: #e67e22;"></div>
+                </div>
+                <div class="card-body-destra">
+                    <div id="descGiornoIsolato"></div>
+                </div>
+            </div>
+            <div class="card" style="border-left-color: #e67e22;" onclick="apriApprofondimento(this)">
+                <div class="card-header-flex">
+                    <h3>Destino</h3>
+                    <div id="numCammino" class="numero-evidenziato" style="color: #e67e22;"></div>
+                </div>
+                <div class="card-body-destra">
+                    <div id="descCammino"></div>
+                </div>
+            </div>
+            <div class="card" style="border-left-color: #e67e22;" onclick="apriApprofondimento(this)">
+                <div class="card-header-flex">
+                    <h3>Anno Personale</h3>
+                    <div id="numAnnoPers" class="numero-evidenziato" style="color: #e67e22;"></div>
+                </div>
+                <div class="card-body-destra">
+                    <div id="descAnnoPers"></div>
+                </div>
+            </div>
+            <div class="card" style="border-left-color: #e67e22;" onclick="apriApprofondimento(this)">
+                <div class="card-header-flex">
+                    <h3>Giorno Personale</h3>
+                    <div id="numGiornoPers" class="numero-evidenziato" style="color: #e67e22;"></div>
+                </div>
+                <div class="card-body-destra">
+                    <div id="descGiornoPers"></div>
+                </div>
+            </div>
         </div>
 
-        <div class="card" style="border-left-color: #8e7355;">
-            <div class="card-header-flex">
-                <h3>Persona <span class="sottotitolo-archetipo">(Come appari)</span></h3>
-                <div id="numPersona" class="numero-evidenziato" style="color: #8e7355;"></div>
+        <div class="sezione-titolo" style="color: #16a085; border-bottom-color: #d1f2eb; text-align: center; margin-top: 40px;">Le 3 influenze fondamentali</div>
+        <div class="grid-cards">
+            <div class="card" style="border-left-color: #16a085;" onclick="apriModalInfluenze('mese')">
+                <div class="card-header-flex">
+                    <h3>Mese</h3>
+                    <div id="numCicloForm" class="numero-evidenziato" style="color: #16a085;"></div>
+                </div>
+                <div class="card-body-destra">
+                    <div id="descCicloForm"></div>
+                    <div class="card-sottotitolo">L'Impronta della Relazione e della Memoria</div>
+                </div>
             </div>
-            <div id="descPersona"></div>
+            <div class="card" style="border-left-color: #16a085;" onclick="apriModalInfluenze('giorno')">
+                <div class="card-header-flex">
+                    <h3>Giorno</h3>
+                    <div id="numCicloProd" class="numero-evidenziato" style="color: #16a085;"></div>
+                </div>
+                <div class="card-body-destra">
+                    <div id="descCicloProd"></div>
+                    <div class="card-sottotitolo">L'Impronta d'Azione e il Talento Pratico</div>
+                </div>
+            </div>
+            <div class="card" style="border-left-color: #16a085;" onclick="apriModalInfluenze('anno')">
+                <div class="card-header-flex">
+                    <h3>Anno</h3>
+                    <div id="numCicloConc" class="numero-evidenziato" style="color: #16a085;"></div>
+                </div>
+                <div class="card-body-destra">
+                    <div id="descCicloConc"></div>
+                    <div class="card-sottotitolo">La Vibrazione di Sfondo e la Visione</div>
+                </div>
+            </div>
         </div>
 
-        <div class="card" style="border-left-color: #8e7355;" onclick="apriApprofondimento(this)">
-            <div class="card-header-flex">
-                <h3>Io <span class="sottotitolo-archetipo">(Il Talento Nativo)</span></h3>
-                <div id="numEspressione" class="numero-evidenziato" style="color: #8e7355;"></div>
+        <div id="infoEtaGrandiCicli" style="font-size: 13px; font-style: italic; color: #7f8c8d; margin-top: 8px; text-align: center;"></div>
+
+        <div class="sezione-titolo" style="color: #2980b9; border-bottom-color: #d4e6f1; text-align: center; margin-top: 40px;">I 4 Cicli di Realizzazione</div>
+        <div class="grid-cards">
+            <div class="card" style="border-left-color: #2980b9;" onclick="apriApprofondimento(this)">
+                <div class="card-header-flex">
+                    <h3>1° - Ciclo Formativo</h3>
+                    <div id="numCiclo1" class="numero-evidenziato" style="color: #2980b9;"></div>
+                </div>
+                <div class="card-body-destra">
+                    <div id="descCiclo1"></div>
+                    <div id="etaCiclo1" class="card-sottotitolo"></div>
+                </div>
             </div>
-            <div id="descEspressione"></div>
+            <div class="card" style="border-left-color: #2980b9;" onclick="apriApprofondimento(this)">
+                <div class="card-header-flex">
+                    <h3>2° - Ciclo della Crescita</h3>
+                    <div id="numCiclo2" class="numero-evidenziato" style="color: #2980b9;"></div>
+                </div>
+                <div class="card-body-destra">
+                    <div id="descCiclo2"></div>
+                    <div id="etaCiclo2" class="card-sottotitolo"></div>
+                </div>
+            </div>
+            <div class="card" style="border-left-color: #2980b9;" onclick="apriApprofondimento(this)">
+                <div class="card-header-flex">
+                    <h3>3° - Ciclo della Produttività</h3>
+                    <div id="numCiclo3" class="numero-evidenziato" style="color: #2980b9;"></div>
+                </div>
+                <div class="card-body-destra">
+                    <div id="descCiclo3"></div>
+                    <div id="etaCiclo3" class="card-sottotitolo"></div>
+                </div>
+            </div>
+            <div class="card" style="border-left-color: #2980b9;" onclick="apriApprofondimento(this)">
+                <div class="card-header-flex">
+                    <h3>4° - Ciclo della Raccolta</h3>
+                    <div id="numCiclo4" class="numero-evidenziato" style="color: #2980b9;"></div>
+                </div>
+                <div class="card-body-destra">
+                    <div id="descCiclo4"></div>
+                    <div id="etaCiclo4" class="card-sottotitolo"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sezione-titolo" style="color: #c0392b; border-bottom-color: #d4e6f1; text-align: center; margin-top: 40px;">Le Ombre (Sfide Evolutive)</div>
+        <div class="grid-cards">
+            <div class="card" style="border-left-color: #c0392b;" onclick="apriApprofondimento(this)">
+                <div class="card-header-flex">
+                    <h3>Ombra Giovinezza</h3>
+                    <div id="numOmbraGiov" class="numero-evidenziato" style="color: #c0392b;"></div>
+                </div>
+                <div class="card-body-destra">
+                    <div id="descOmbraGiov"></div>
+                </div>
+            </div>
+            <div class="card" style="border-left-color: #c0392b;" onclick="apriApprofondimento(this)">
+                <div class="card-header-flex">
+                    <h3>Ombra Maturità</h3>
+                    <div id="numOmbraMat" class="numero-evidenziato" style="color: #c0392b;"></div>
+                </div>
+                <div class="card-body-destra">
+                    <div id="descOmbraMat"></div>
+                </div>
+            </div>
+            <div class="card" style="border-left-color: #c0392b;" onclick="apriApprofondimento(this)">
+                <div class="card-header-flex">
+                    <h3>Ombra Principale</h3>
+                    <div id="numOmbraPrinc" class="numero-evidenziato" style="color: #c0392b;"></div>
+                </div>
+                <div class="card-body-destra">
+                    <div id="descOmbraPrinc"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="sezioneQuintessenza" style="display:none;">
+        <div class="sezione-titolo" style="color: #8e44ad; border-bottom-color: #e8daef; text-align: center; margin-top: 40px;">Il Punto d'Arrivo</div>
+        <div class="grid-cards">
+            <div class="card card-quintessenza" style="border-left-color: #8e44ad; cursor: pointer;" onclick="event.stopPropagation(); apriModalQuintessenza(window.numeroQuintessenza);">
+                <div class="card-header-flex">
+                    <h3>Quintessenza</h3>
+                    <div id="numQuintessenza" class="numero-evidenziato" style="color: #8e44ad;"></div>
+                </div>
+                <div class="card-body-destra">
+                    <div id="descQuintessenza"></div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
-
-<div id="bloccoData" style="display:none;">
-    <div class="sezione-titolo" style="color: #e67e22; border-bottom-color: #d4e6f1; text-align: center; margin-top: 40px;">Destino e Carattere</div>
-    <div class="grid-cards">
-        <div class="card" style="border-left-color: #e67e22;" onclick="apriApprofondimento(this)">
-            <div class="card-header-flex">
-                <h3>Giorno di Nascita</h3>
-                <div id="numGiornoIsolato" class="numero-evidenziato" style="color: #e67e22;"></div>
-            </div>
-            <div id="descGiornoIsolato"></div>
-        </div>
-
-        <div class="card" style="border-left-color: #e67e22;">
-            <div class="card-header-flex">
-                <h3>Destino</h3>
-                <div id="numCammino" class="numero-evidenziato" style="color: #e67e22;"></div>
-            </div>
-            <div id="descCammino"></div>
-        </div>
-
-        <div class="card" style="border-left-color: #e67e22;" onclick="apriApprofondimento(this)">
-            <div class="card-header-flex">
-                <h3>Anno Personale</h3>
-                <div id="numAnnoPers" class="numero-evidenziato" style="color: #e67e22;"></div>
-            </div>
-            <div id="descAnnoPers"></div>
-        </div>
-
-        <div class="card" style="border-left-color: #e67e22;">
-            <div class="card-header-flex">
-                <h3>Giorno Personale</h3>
-                <div id="numGiornoPers" class="numero-evidenziato" style="color: #e67e22;"></div>
-            </div>
-            <div id="descGiornoPers"></div>
-        </div>
-    </div>
-
-    <div class="sezione-titolo" style="color: #16a085; border-bottom-color: #d1f2eb; text-align: center; margin-top: 40px;">
-        Le 3 influenze fondamentali
-    </div>
-
-    <div class="grid-cards">
-        <!-- Influenza Emotiva (Mese) -->
-        <div class="card" style="border-left-color: #16a085;" onclick="apriModalInfluenze('mese')">
-            <div class="card-header-flex">
-                <h3>Influenza Emotiva<br>(Mese)</h3>
-                <div id="numCicloForm" class="numero-evidenziato" style="color: #16a085;"></div>
-            </div>
-            <div class="card-sottotitolo">L'Impronta della Relazione e della Memoria</div>
-            <div id="descCicloForm"></div>
-        </div>
-
-        <!-- Influenza Operativa (Giorno) -->
-        <div class="card" style="border-left-color: #16a085;" onclick="apriModalInfluenze('giorno')">
-            <div class="card-header-flex">
-                <h3>Influenza Operativa<br>(Giorno)</h3>
-                <div id="numCicloProd" class="numero-evidenziato" style="color: #16a085;"></div>
-            </div>
-            <div class="card-sottotitolo">L'Impronta d'Azione e il Talento Pratico</div>
-            <div id="descCicloProd"></div>
-        </div>
-
-        <!-- Influenza Generazionale (Anno) -->
-        <div class="card" style="border-left-color: #16a085;" onclick="apriModalInfluenze('anno')">
-            <div class="card-header-flex">
-                <h3>Influenza Generazionale<br>(Anno)</h3>
-                <div id="numCicloConc" class="numero-evidenziato" style="color: #16a085;"></div>
-            </div>
-            <div class="card-sottotitolo">La Vibrazione di Sfondo e la Visione</div>
-            <div id="descCicloConc"></div>
-        </div>
-    </div>
-
-    <div id="infoEtaGrandiCicli" style="font-size: 13px; font-style: italic; color: #7f8c8d; margin-top: 8px; text-align: center;"></div>
-
-    <div class="sezione-titolo" style="color: #2980b9; border-bottom-color: #d4e6f1; text-align: center; margin-top: 40px;">I 4 Cicli di Realizzazione</div>
-    <div class="grid-cards">
-        <div class="card" style="border-left-color: #2980b9;" onclick="apriApprofondimento(this)">
-            <div class="card-header-flex">
-                <h3>1° - Ciclo Formativo</h3>
-                <div id="numCiclo1" class="numero-evidenziato" style="color: #2980b9;"></div>
-            </div>
-            <div id="etaCiclo1" class="card-sottotitolo"></div>
-            <div id="descCiclo1"></div>
-        </div>
-        
-        <div class="card" style="border-left-color: #2980b9;" onclick="apriApprofondimento(this)">
-            <div class="card-header-flex">
-                <h3>2° - Ciclo della Crescita</h3>
-                <div id="numCiclo2" class="numero-evidenziato" style="color: #2980b9;"></div>
-            </div>
-            <div id="etaCiclo2" class="card-sottotitolo"></div>
-            <div id="descCiclo2"></div>
-        </div>
-        
-        <div class="card" style="border-left-color: #2980b9;" onclick="apriApprofondimento(this)">
-            <div class="card-header-flex">
-                <h3>3° - Ciclo della Produttività</h3>
-                <div id="numCiclo3" class="numero-evidenziato" style="color: #2980b9;"></div>
-            </div>
-            <div id="etaCiclo3" class="card-sottotitolo"></div>
-            <div id="descCiclo3"></div>
-        </div>
-        
-        <div class="card" style="border-left-color: #2980b9;" onclick="apriApprofondimento(this)">
-            <div class="card-header-flex">
-                <h3>4° - Ciclo della Raccolta</h3>
-                <div id="numCiclo4" class="numero-evidenziato" style="color: #2980b9;"></div>
-            </div>
-            <div id="etaCiclo4" class="card-sottotitolo"></div>
-            <div id="descCiclo4"></div>
-        </div>
-    </div>
-
-    <div class="sezione-titolo" style="color: #c0392b; border-bottom-color: #d4e6f1; text-align: center; margin-top: 40px;">Le Ombre (Sfide Evolutive)</div>
-    <div class="grid-cards">
-        <div class="card" style="border-left-color: #c0392b;" onclick="apriApprofondimento(this)">
-            <div class="card-header-flex">
-                <h3>Ombra Giovinezza</h3>
-                <div id="numOmbraGiov" class="numero-evidenziato" style="color: #c0392b;"></div>
-            </div>
-            <div id="descOmbraGiov"></div>
-        </div>
-        <div class="card" style="border-left-color: #c0392b;" onclick="apriApprofondimento(this)">
-            <div class="card-header-flex">
-                <h3>Ombra Maturità</h3>
-                <div id="numOmbraMat" class="numero-evidenziato" style="color: #c0392b;"></div>
-            </div>
-            <div id="descOmbraMat"></div>
-        </div>
-        <div class="card" style="border-left-color: #c0392b;" onclick="apriApprofondimento(this)">
-            <div class="card-header-flex">
-                <h3>Ombra Principale</h3>
-                <div id="numOmbraPrinc" class="numero-evidenziato" style="color: #c0392b;"></div>
-            </div>
-            <div id="descOmbraPrinc"></div>
-        </div>
-    </div>
-</div>
-
-<div id="sezioneQuintessenza" style="display:none;">
-    <div class="sezione-titolo" style="color: #8e44ad; border-bottom-color: #e8daef; text-align: center; margin-top: 40px;">Il Punto d'Arrivo</div>
-    <div class="grid-cards">
-        <div class="card card-quintessenza" 
-             style="border-left-color: #8e44ad; cursor: pointer;" 
-             onclick="event.stopPropagation(); apriModalQuintessenza(window.numeroQuintessenza);">
-            <div class="card-header-flex">
-                <h3>Quintessenza <span class="sottotitolo-archetipo">(Armonia Finale)</span></h3>
-                <div id="numQuintessenza" class="numero-evidenziato" style="color: #8e44ad;"></div>
-            </div>
-            <div id="descQuintessenza"></div>
-        </div>
-    </div>
-</div>
-        </div>
-    </div>
 </div>
 
 <script>
@@ -2177,7 +2393,7 @@ schedaKarmicaHTML = `
             <span class="info-responso" style="color: var(--accent-gold); font-weight: bold; font-style: italic; display: block; margin-bottom: 8px;">
                 ${titoloCard}
             </span>
-            <span style="font-size: 12px; opacity: 0.6; display: block;">➔ Clicca qui per leggere l'analisi completa</span>
+            <span style="font-size: 12px; opacity: 0.6; display: block;"></span>
 
             <div class="testo-segreto" style="display: none;">
                 <div class="carte-popup-container" style="display: flex; justify-content: center; margin-bottom: 15px;">
@@ -2206,7 +2422,7 @@ function compilaSchedaSicura(valore) {
     let nomeGrezzo = d ? (d.nome || '') : `${valStr}`;
     let titolo = d ? (d.titolo || d.sottotitolo || '') : '';
 
-    // 2. Elimina prefissi "Archetipo:" o "Archetipo 3:" e separa eventuale parentesi
+    // 2. Elimina prefissi tipo "Archetipo:" o "Archetipo 3:" e separa eventuale parentesi
     let nomePulito = nomeGrezzo
         .replace(/^Archetipo(?:\s+\d+)?\s*:\s*/i, '')
         .replace(/^Archetipo\s*/i, '')
@@ -2228,9 +2444,9 @@ function compilaSchedaSicura(valore) {
     return `
         <div class="anteprima-card">
             <img src="carte/${numOriginale}.png" alt="${nomePulito}" class="img-carta" onerror="this.style.display='none';">
-            <h4 class="titolo-archetipo">${nomePulito}</h4>
-            <p class="testo-clicca">➔ Clicca qui per leggere l'analisi completa</p>
-
+            <div class="card-testi-col">
+                <h4 class="titolo-archetipo">${nomePulito}</h4>
+            </div>
             <div class="testo-segreto" style="display:none;">
                 <div style="text-align: center; margin-bottom: 15px;">
                     <img src="carte/${numOriginale}.png" alt="${titoloCompletoModale}" onerror="this.style.display='none';" style="width: 130px; max-width: 50%; height: auto; border-radius: 10px;">
@@ -2241,7 +2457,6 @@ function compilaSchedaSicura(valore) {
     `;
 }
 
-// Forza l'assegnazione globale per evitare che altre versioni la sovrascrivano
 window.compilaSchedaSicura = compilaSchedaSicura;
 
 function compilaSchedaOmbra(valoreOmbra) {
@@ -2338,28 +2553,25 @@ function compilaSchedaOmbra(valoreOmbra) {
 }
 
 function creaAnteprimaOmbra(numeroOmbra) {
-    // Gestisce lo 0 permettendo il passaggio, ed esce solo se undefined, null o stringa vuota
     if (numeroOmbra === undefined || numeroOmbra === null || numeroOmbra === '') return '';
-    
     let num = parseInt(numeroOmbra, 10);
     const dbOmbre = window.databaseOmbreMazzo || (typeof databaseOmbreMazzo !== 'undefined' ? databaseOmbreMazzo : null);
     const dbArchetipi = window.databaseArchetipi || (typeof databaseArchetipi !== 'undefined' ? databaseArchetipi : null);
-
     let d = (dbOmbre && dbOmbre[num]) || (dbArchetipi && dbArchetipi[num]) || null;
-    
-    if (!d) return `<div class="scheda-preview">Archetipo non trovato (${num})</div>`;
+    if (!d) return `<div class="scheda-preview"><div class="card-testi-col"><span class="archetipo-nome">Archetipo non trovato (${num})</span></div></div>`;
 
-    let nome = d.nome || `Ombra ${num}`;
-    let titolo = d.titolo || d.sottotitolo || "";
-    
-    let etichettaArchetipo = titolo ? `${nome} (${titolo})` : nome;
+    let nomeGrezzo = d.nome || `Ombra ${num}`;
+    let nomePulito = nomeGrezzo
+        .replace(/^Archetipo(?:\s+\d+)?\s*:\s*/i, '')
+        .replace(/\s*\([^)]*\)/g, '')
+        .trim();
 
     return `
         <div class="scheda-preview">
-            <span class="archetipo-nome" style="display: block; font-weight: bold; margin-bottom: 4px; color: #ffffff;">
-                Archetipo: ${etichettaArchetipo}
-            </span>
-            <small style="color: #888; font-style: italic;">➔ Clicca qui per leggere l'analisi completa</small>
+            <img src="carte/${num}.png" alt="${nomePulito}" class="img-carta" onerror="this.style.display='none';">
+            <div class="card-testi-col">
+                <span class="archetipo-nome">${nomePulito}</span>
+            </div>
         </div>
     `;
 }
