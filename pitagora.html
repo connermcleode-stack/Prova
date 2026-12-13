@@ -549,6 +549,16 @@
     max-width: 100% !important;
 }
 
+.card,
+.card > div,
+.card .anteprima-card,
+.card .card-header-flex,
+.card .card-body-destra,
+.card .img-carta,
+.card .titolo-archetipo {
+    pointer-events: auto !important;
+}
+
 .card {
     overflow: hidden !important;
     gap: 8px !important;
@@ -1010,10 +1020,12 @@ p.testo-clicca {
     justify-content: flex-start !important;
     gap: 12px !important;
     width: 100% !important;
+    height: 100% !important;
     min-width: 0 !important;
     padding: 0 !important;
     margin: 0 !important;
     text-align: left !important;
+    cursor: pointer !important;
 }
 
 .card .carte-mini-container {
@@ -1243,7 +1255,7 @@ p.testo-clicca {
     <div id="bloccoAnagrafica" style="display:none;">
         <div class="sezione-titolo" style="color: #8e7355; border-bottom-color: #d4e6f1; text-align: center; margin-top: 40px;">I Numeri Fondamentali</div>
         <div class="grid-cards">
-            <div class="card" style="border-left-color: #8e7355;" onclick="apriApprofondimento(this)">
+            <div class="card" style="border-left-color: #8e7355;">
                 <div class="card-header-flex">
                     <h3>Anima</h3>
                     <div id="numAnima" class="numero-evidenziato" style="color: #8e7355;"></div>
@@ -1252,7 +1264,7 @@ p.testo-clicca {
                     <div id="descAnima"></div>
                 </div>
             </div>
-            <div class="card" style="border-left-color: #8e7355;" onclick="apriApprofondimento(this)">
+            <div class="card" style="border-left-color: #8e7355;">
                 <div class="card-header-flex">
                     <h3>Persona</h3>
                     <div id="numPersona" class="numero-evidenziato" style="color: #8e7355;"></div>
@@ -1285,7 +1297,7 @@ p.testo-clicca {
                     <div id="descGiornoIsolato"></div>
                 </div>
             </div>
-            <div class="card" style="border-left-color: #e67e22;" onclick="apriApprofondimento(this)">
+            <div class="card" style="border-left-color: #e67e22;">
                 <div class="card-header-flex">
                     <h3>Destino</h3>
                     <div id="numCammino" class="numero-evidenziato" style="color: #e67e22;"></div>
@@ -1303,7 +1315,7 @@ p.testo-clicca {
                     <div id="descAnnoPers"></div>
                 </div>
             </div>
-            <div class="card" style="border-left-color: #e67e22;" onclick="apriApprofondimento(this)">
+            <div class="card" style="border-left-color: #e67e22;">
                 <div class="card-header-flex">
                     <h3>Giorno Personale</h3>
                     <div id="numGiornoPers" class="numero-evidenziato" style="color: #e67e22;"></div>
