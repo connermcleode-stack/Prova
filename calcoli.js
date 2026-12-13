@@ -369,7 +369,7 @@ if (document.getElementById('descAnnoPers')) {
         const archetipoAP = t.nome || "";
         const archetipoAPBreve = archetipoAP
             .replace(/\s*\([^)]*\)/g, '')
-            .replace(/^Archetipo:\s*/i, '')
+            .replace(/^Archetipo(?:\s+\d+)?\s*:\s*/i, '')
             .trim();
         const archetipoAPFormattato = (archetipoAP || '').replace(/\s*\(/, '<br>(');
 
@@ -427,7 +427,6 @@ if (document.getElementById('descAnnoPers')) {
         document.getElementById('descAnnoPers').innerHTML = compilaSchedaSicura(annoPersonale);
     }
 }
-
 // ==========================================
 // GIORNO PERSONALE (ANTEPRIMA)
 // ==========================================
@@ -1439,7 +1438,11 @@ window.aggiornaGraficaOmbre = function(oGiov, oMat, oPrinc) {
             ? estraiEtichettaOmbra(ombra.valore) 
             : `Ombra ${ombra.valore}`;
         
-        const etichettaFormattata = etichettaCompleta ? etichettaCompleta.replace(/\s*\(/, '<br>(') : '';
+        const etichettaPulita = String(etichettaCompleta || '')
+            .replace(/^Archetipo(?:\s+\d+)?\s*:\s*/i, '')
+            .trim();
+
+        const etichettaFormattata = etichettaPulita ? etichettaPulita.replace(/\s*\(/, '<br>(') : '';
 
         if (document.getElementById(ombra.idNum)) {
             document.getElementById(ombra.idNum).innerText = ombra.valore;
@@ -1453,8 +1456,7 @@ window.aggiornaGraficaOmbre = function(oGiov, oMat, oPrinc) {
                          onerror="this.onerror=null; this.src='carte/ombra9.png';" 
                          alt="Ombra ${ombra.valore}" 
                          class="img-carta">
-                    <h4 class="titolo-archetipo">Archetipo: ${etichettaFormattata}</h4>
-                    
+                    <h4 class="titolo-archetipo">${etichettaFormattata}</h4>
                 </div>
 
                 <div class="testo-segreto" style="display: none;">
@@ -1466,7 +1468,6 @@ window.aggiornaGraficaOmbre = function(oGiov, oMat, oPrinc) {
                 </div>
             `;
 
-            // Attacca l'evento di Apertura Popup
             containerDesc.onclick = function() {
                 const elSegreto = this.querySelector('.testo-segreto');
                 if (!elSegreto) return;
@@ -1490,7 +1491,6 @@ window.aggiornaGraficaOmbre = function(oGiov, oMat, oPrinc) {
         }
     });
 };
-
 // Esecuzione automatica solo se le tre variabili sono già definite all'avvio
 if (typeof oGiov !== 'undefined' && typeof oMat !== 'undefined' && typeof oPrinc !== 'undefined') {
     window.aggiornaGraficaOmbre(oGiov, oMat, oPrinc);
