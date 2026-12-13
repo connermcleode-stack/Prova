@@ -1138,6 +1138,123 @@ p.testo-clicca {
         font-size: 11.5px !important;
     }
 }
+/* Spaziatura extra tra colonna sinistra, carta e testi in tutte le sezioni */
+.card {
+    gap: 14px !important;
+    padding: 12px 14px !important;
+}
+
+.card .card-header-flex {
+    flex: 0 0 92px !important;
+    width: 92px !important;
+    min-width: 92px !important;
+    gap: 8px !important;
+    padding-right: 4px !important;
+}
+
+.card .card-header-flex h3,
+.card h3 {
+    font-size: 10.5px !important;
+    line-height: 1.2 !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+}
+
+.card .card-body-destra .anteprima-card,
+.card .card-body-destra .scheda-preview {
+    gap: 14px !important;
+}
+
+.card .img-carta,
+.card .mini-carta-archetipo {
+    margin-right: 4px !important;
+}
+
+@media (max-width: 480px) {
+    .card {
+        gap: 10px !important;
+        padding: 10px !important;
+    }
+
+    .card .card-header-flex {
+        flex: 0 0 84px !important;
+        width: 84px !important;
+        min-width: 84px !important;
+        padding-right: 2px !important;
+    }
+
+    .card .card-header-flex h3,
+    .card h3 {
+        font-size: 9.5px !important;
+    }
+
+    .card .card-body-destra .anteprima-card,
+    .card .card-body-destra .scheda-preview {
+        gap: 10px !important;
+    }
+}
+
+/* Allinea sottotitoli e fasce d'età sotto il nome dell'archetipo, a destra della carta */
+.card .card-body-destra {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    column-gap: 12px !important;
+    row-gap: 4px !important;
+    align-items: center !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+}
+
+.card .card-body-destra > div[id^="desc"] {
+    display: contents !important;
+}
+
+.card .card-body-destra .anteprima-card,
+.card .card-body-destra .scheda-preview,
+.card .card-body-destra .ns-level-container,
+.card .card-body-destra .card-cliccabile {
+    display: contents !important;
+}
+
+.card .card-body-destra .img-carta,
+.card .card-body-destra .mini-carta-archetipo {
+    grid-column: 1 !important;
+    grid-row: 1 / span 2 !important;
+    align-self: center !important;
+    margin: 0 !important;
+}
+
+.card .card-body-destra .titolo-archetipo,
+.card .card-body-destra .archetipo-nome,
+.card .card-body-destra .info-responso,
+.card .card-body-destra .anteprima-card h4,
+.card .card-body-destra .card-testi-col {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: end !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+.card .card-body-destra .card-sottotitolo,
+.card .card-body-destra .sottotitolo-archetipo {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    align-self: start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+@media (max-width: 480px) {
+    .card .card-body-destra {
+        column-gap: 10px !important;
+        row-gap: 3px !important;
+    }
+}
 
 
     </style> 
