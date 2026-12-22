@@ -21,7 +21,8 @@
       bottom: 0;
       z-index: 999;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      justify-items: center;
       align-items: stretch;
       background: #090e17;
       border-top: 1px solid rgba(212, 175, 55, 0.35);
@@ -37,6 +38,8 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
+      width: 100%;
+      max-width: 120px;
       height: 100%;
       min-height: 52px;
       margin: 0;
@@ -91,17 +94,13 @@
       <span>Indietro</span>
     </button>
     <a class="bottom-nav__item" data-nav="home" href="index.html">
-      <svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
       <span>Home</span>
     </a>
     <a class="bottom-nav__item" data-nav="archive" href="archivio.html">
       <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       <span>Archivio</span>
     </a>
-    <button type="button" class="bottom-nav__item" data-nav="forward">
-      <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      <span>Avanti</span>
-    </button>
   `;
 
   document.body.classList.add("has-bottom-nav");
@@ -109,9 +108,8 @@
 
   const page = (location.pathname.split("/").pop() || "").toLowerCase();
   const activeMap = {
-    "archivio.html": "archive",
-    "caldea.html": "forward",
-    "compatibilita.html": "forward"
+    "index.html": "home",
+    "archivio.html": "archive"
   };
   const activeKey = activeMap[page];
   if (activeKey) {
@@ -124,9 +122,5 @@
     }
     if (history.length > 1) history.back();
     else location.href = "index.html";
-  });
-
-  nav.querySelector('[data-nav="forward"]')?.addEventListener("click", () => {
-    history.forward();
   });
 })();
