@@ -3573,7 +3573,6 @@ let titolo = '';
         const sEl = descEl.querySelector('.card-sottotitolo, .sottotitolo-archetipo');
         if (sEl) nota = sEl.textContent.replace(/\s+/g, ' ').trim();
     }
-    }
 
     const isFileProtocol = window.location.protocol === 'file:';
     const corsAttr = isFileProtocol ? '' : 'crossorigin="anonymous"';
