@@ -1396,62 +1396,127 @@ button[onclick="eseguiCalcoloCompleto()"] {
 }
 
 /* ============================================================================
-   LAYOUT DI ESPORTAZIONE (SFONDO BIANCO -> BIANCO PANNA + BORDINI ORO)
+   LAYOUT DI ESPORTAZIONE (TARGET IMMAGINE 2 - CARTA CREMA, ORO E BLU NOTTE)
    ============================================================================ */
 .export-sheet {
     position: fixed;
     left: -9999px;
     top: 0;
     width: 900px;
-    padding: 36px 34px 30px 34px;
-    background: linear-gradient(160deg, #ffffff 0%, #fcf9f2 45%, #f4ecdb 100%);
-    color: #2b2418;
+    padding: 28px 34px 26px 34px;
+    background:
+        radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.16) 0%, transparent 28%),
+        radial-gradient(circle at 92% 10%, rgba(14, 42, 85, 0.12) 0%, transparent 30%),
+        linear-gradient(180deg, #fbf6ea 0%, #f7efe0 55%, #f2e7d2 100%);
+    color: #1f2937;
     font-family: 'Montserrat', sans-serif;
-    border: 2px solid rgba(197, 160, 89, 0.75);
     box-sizing: border-box;
+    overflow: hidden;
+}
+
+.export-decor-top-left,
+.export-decor-top-right,
+.export-decor-bottom {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.export-decor-top-left {
+    top: 8px;
+    left: 10px;
+    width: 175px;
+    height: 175px;
+    opacity: 0.92;
+}
+
+.export-decor-top-right {
+    top: 0;
+    right: 0;
+    width: 250px;
+    height: 165px;
+    opacity: 0.95;
+}
+
+.export-decor-bottom {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 135px;
+}
+
+.export-content {
+    position: relative;
+    z-index: 1;
 }
 
 .export-header {
-    background: linear-gradient(135deg, #ffffff 0%, #f8f2e4 60%, #f1e6cf 100%);
-    border: 1.5px solid #c5a059;
-    border-radius: 14px;
-    padding: 18px 20px;
     text-align: center;
-    margin-bottom: 24px;
-    box-shadow: 0 4px 14px rgba(153, 125, 63, 0.14);
+    padding: 6px 90px 18px 90px;
+    margin-bottom: 14px;
 }
 
 .export-nome {
     font-family: 'Cinzel', serif;
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: #6b5222;
+    font-size: 38px;
+    font-weight: 600;
+    letter-spacing: 2.2px;
+    color: #0e2a55;
     margin: 0;
     text-transform: uppercase;
+    line-height: 1.12;
+}
+
+.export-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 340px;
+    margin: 8px auto 6px auto;
+}
+
+.export-divider::before,
+.export-divider::after {
+    content: '';
+    flex: 1;
+    height: 1.2px;
+    background: linear-gradient(90deg, transparent, #c59b3c);
+}
+
+.export-divider::after {
+    background: linear-gradient(90deg, #c59b3c, transparent);
+}
+
+.export-divider-diamond {
+    width: 7px;
+    height: 7px;
+    background: #d4af37;
+    transform: rotate(45deg);
+    margin: 0 8px;
 }
 
 .export-data {
     font-family: 'Montserrat', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    color: #4f4330;
-    margin: 5px 0 4px 0;
-    letter-spacing: 1px;
+    font-size: 20px;
+    font-weight: 500;
+    color: #162e54;
+    margin: 0 0 4px 0;
+    letter-spacing: 1.2px;
 }
 
 .export-sottotitolo {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: 16px;
-    color: #9c7a36;
+    font-size: 24px;
+    color: #263d61;
     margin: 0;
 }
 
 .export-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 22px 24px;
+    gap: 20px 22px;
     align-items: start;
 }
 
@@ -1461,17 +1526,45 @@ button[onclick="eseguiCalcoloCompleto()"] {
     gap: 18px;
 }
 
+.export-box {
+    position: relative;
+    padding: 24px 12px 10px 12px;
+    border-radius: 18px;
+    border: 1.6px solid rgba(196, 155, 62, 0.85);
+    background: linear-gradient(180deg, rgba(255, 252, 245, 0.92) 0%, rgba(250, 241, 222, 0.92) 100%);
+    box-shadow: 0 6px 16px rgba(120, 92, 34, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+}
+
+.export-sezione-pill {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 18px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #163a6d 0%, #0b2244 100%);
+    border: 1.5px solid #d4af37;
+    box-shadow: 0 3px 8px rgba(11, 34, 68, 0.25);
+    white-space: nowrap;
+}
+
 .export-sezione-titolo {
     font-family: 'Cinzel', serif;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 700;
-    letter-spacing: 1.8px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: #7c5f27;
-    text-align: center;
-    padding-bottom: 6px;
-    margin: 0 0 10px 0;
-    border-bottom: 1px solid rgba(197, 160, 89, 0.6);
+    color: #f6e7be;
+    margin: 0;
+}
+
+.export-sezione-star {
+    color: #f2d27a;
+    font-size: 11px;
+    line-height: 1;
 }
 
 .export-card {
@@ -1479,54 +1572,64 @@ button[onclick="eseguiCalcoloCompleto()"] {
     flex-direction: row;
     align-items: center;
     gap: 12px;
-    padding: 10px 12px;
-    margin-bottom: 9px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(250, 244, 232, 0.98) 60%, rgba(242, 232, 211, 0.95) 100%);
-    border: 1px solid rgba(197, 160, 89, 0.72);
-    box-shadow: 0 3px 10px rgba(153, 125, 63, 0.12), inset 0 0 10px rgba(212, 175, 55, 0.08);
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.export-card + .export-card {
+    border-top: 1px solid rgba(196, 155, 62, 0.35);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    padding-top: 11px;
 }
 
 .export-left {
-    width: 82px;
-    flex: 0 0 82px;
+    width: 96px;
+    flex: 0 0 96px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 5px;
     text-align: center;
 }
 
 .export-label {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
     text-transform: uppercase;
-    color: #6b5222;
+    color: #162e54;
     line-height: 1.15;
 }
 
 .export-num {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1.5px solid #c5a059;
-    background: linear-gradient(135deg, #fffdf8 0%, #f2e6cb 100%);
-    color: #6b5222;
-    font-size: 13px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 8px;
+    border-radius: 999px;
+    border: 2px solid #cfa548;
+    background: radial-gradient(circle at 35% 30%, #fffdf8 0%, #f5e6c4 100%);
+    color: #132c52;
+    font-size: 16px;
     font-weight: 700;
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9);
 }
 
 .export-img {
-    width: 42px;
-    height: 62px;
+    width: 56px;
+    height: 84px;
     object-fit: cover;
-    border-radius: 5px;
-    border: 1px solid rgba(197, 160, 89, 0.75);
+    border-radius: 6px;
+    border: 1.5px solid #cfa548;
+    box-shadow: 0 4px 10px rgba(15, 25, 43, 0.22);
     flex-shrink: 0;
 }
 
@@ -1538,32 +1641,53 @@ button[onclick="eseguiCalcoloCompleto()"] {
 
 .export-archetipo {
     font-family: 'Montserrat', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    color: #3f3119;
-    line-height: 1.2;
+    font-size: 16.5px;
+    font-weight: 600;
+    color: #0e2445;
+    line-height: 1.18;
 }
 
 .export-note {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: 12.5px;
-    color: #8c6d31;
+    font-size: 14.5px;
+    color: #2f4363;
     line-height: 1.2;
-    margin-top: 2px;
+    margin-top: 3px;
+}
+
+.export-footer-wrap {
+    position: relative;
+    margin-top: 14px;
+    padding: 6px 0 38px 0;
+    text-align: center;
+}
+
+.export-infinity {
+    width: 96px;
+    height: 40px;
+    display: block;
+    margin: 0 auto 4px auto;
 }
 
 .export-footer {
-    margin-top: 18px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(197, 160, 89, 0.45);
-    text-align: center;
-    font-family: 'Cinzel', serif;
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: #8c6d31;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 28px;
+    letter-spacing: 1px;
+    color: #0e2a55;
 }
 
+.export-footer::before,
+.export-footer::after {
+    content: '';
+    width: 68px;
+    height: 1.2px;
+    background: #c59b3c;
+}
 
 
     </style> 
@@ -3411,15 +3535,23 @@ function leggiCardPerExport(label, idNum, idDesc, extraSottotitolo = '') {
     const imgSrc = risolviUrlCarta(imgEl, num);
 
     let titolo = '';
+    let notaOmbra = '';
     if (descEl) {
         const tEl = descEl.querySelector('.titolo-archetipo, .archetipo-nome, .info-responso, h4');
-        titolo = tEl ? tEl.innerText.replace(/\s*\([^)]*\)/g, '').trim() : '';
+        const rawTitolo = tEl ? tEl.innerText.trim() : '';
+        const matchParentesi = rawTitolo.match(/\(([^)]+)\)/);
+        titolo = rawTitolo.replace(/\s*\([^)]*\)/g, '').trim();
+        if (matchParentesi) notaOmbra = `(${matchParentesi[1].trim()})`;
     }
 
     let nota = extraSottotitolo;
-    if (!nota && descEl) {
-        const sEl = descEl.querySelector('.card-sottotitolo, .sottotitolo-archetipo');
-        if (sEl) nota = sEl.innerText.trim();
+    if (!nota) {
+        if (notaOmbra) {
+            nota = notaOmbra;
+        } else if (descEl) {
+            const sEl = descEl.querySelector('.card-sottotitolo, .sottotitolo-archetipo');
+            if (sEl) nota = sEl.innerText.trim();
+        }
     }
 
     const isFileProtocol = window.location.protocol === 'file:';
@@ -3440,15 +3572,18 @@ function leggiCardPerExport(label, idNum, idDesc, extraSottotitolo = '') {
     `;
 }
 
-async function attendiImmagini(container) {
-    const imgs = Array.from(container.querySelectorAll('img'));
-    await Promise.all(imgs.map(img => {
-        if (img.complete) return Promise.resolve();
-        return new Promise(resolve => {
-            img.addEventListener('load', resolve, { once: true });
-            img.addEventListener('error', resolve, { once: true });
-        });
-    }));
+function creaSezioneExport(titoloSezione, cardsHtml) {
+    if (!cardsHtml || !cardsHtml.trim()) return '';
+    return `
+        <div class="export-box">
+            <div class="export-sezione-pill">
+                <span class="export-sezione-star">✦</span>
+                <div class="export-sezione-titolo">${titoloSezione}</div>
+                <span class="export-sezione-star">✦</span>
+            </div>
+            ${cardsHtml}
+        </div>
+    `;
 }
 
 function creaElementoExport() {
@@ -3465,61 +3600,89 @@ function creaElementoExport() {
     const wrap = document.createElement('div');
     wrap.className = 'export-sheet';
     wrap.innerHTML = `
-        <div class="export-header">
-            <div class="export-nome">${titoloNome}</div>
-            <div class="export-data">${data}</div>
-            <div class="export-sottotitolo">Quadro Numerologico Pitagorico</div>
-        </div>
+        <svg class="export-decor-top-left" viewBox="0 0 160 160" fill="none">
+            <circle cx="72" cy="72" r="56" stroke="#c89d3c" stroke-width="1.2" opacity="0.75"/>
+            <circle cx="72" cy="72" r="28" stroke="#c89d3c" stroke-width="1.1"/>
+            <circle cx="72" cy="44" r="28" stroke="#c89d3c" stroke-width="0.9"/>
+            <circle cx="96" cy="58" r="28" stroke="#c89d3c" stroke-width="0.9"/>
+            <circle cx="96" cy="86" r="28" stroke="#c89d3c" stroke-width="0.9"/>
+            <circle cx="72" cy="100" r="28" stroke="#c89d3c" stroke-width="0.9"/>
+            <circle cx="48" cy="86" r="28" stroke="#c89d3c" stroke-width="0.9"/>
+            <circle cx="48" cy="58" r="28" stroke="#c89d3c" stroke-width="0.9"/>
+            <circle cx="72" cy="72" r="6" fill="#e5be5a"/>
+        </svg>
 
-        <div class="export-grid">
-            <div class="export-col">
-                <div>
-                    <div class="export-sezione-titolo">I Numeri Fondamentali</div>
-                    ${leggiCardPerExport('Anima', 'numAnima', 'descAnima')}
-                    ${leggiCardPerExport('Persona', 'numPersona', 'descPersona')}
-                    ${leggiCardPerExport('Io', 'numEspressione', 'descEspressione')}
+        <svg class="export-decor-top-right" viewBox="0 0 260 170" fill="none">
+            <path d="M260 0 L70 0 C115 48, 130 112, 260 148 Z" fill="#173a6b" opacity="0.16"/>
+            <path d="M260 0 L118 0 C146 38, 168 85, 260 116 Z" fill="#173a6b" opacity="0.28"/>
+            <path d="M92 0 C128 54, 168 92, 260 128" stroke="#c89d3c" stroke-width="2"/>
+            <circle cx="206" cy="54" r="14" fill="#fff7dc" opacity="0.85"/>
+            <path d="M206 30 L210 50 L230 54 L210 58 L206 78 L202 58 L182 54 L202 50 Z" fill="#f7e3a1"/>
+        </svg>
+
+        <div class="export-content">
+            <div class="export-header">
+                <div class="export-nome">${titoloNome}</div>
+                <div class="export-divider"><div class="export-divider-diamond"></div></div>
+                <div class="export-data">${data}</div>
+                <div class="export-sottotitolo">Quadro Numerologico Pitagorico</div>
+            </div>
+
+            <div class="export-grid">
+                <div class="export-col">
+                    ${creaSezioneExport('I Numeri Fondamentali',
+                        leggiCardPerExport('Anima', 'numAnima', 'descAnima') +
+                        leggiCardPerExport('Persona', 'numPersona', 'descPersona') +
+                        leggiCardPerExport('Io', 'numEspressione', 'descEspressione')
+                    )}
+                    ${creaSezioneExport('Destino e Carattere',
+                        leggiCardPerExport('Giorno di Nascita', 'numGiornoIsolato', 'descGiornoIsolato') +
+                        leggiCardPerExport('Destino', 'numCammino', 'descCammino') +
+                        leggiCardPerExport('Anno Personale', 'numAnnoPers', 'descAnnoPers') +
+                        leggiCardPerExport('Giorno Personale', 'numGiornoPers', 'descGiornoPers')
+                    )}
+                    ${creaSezioneExport('Le Ombre (Sfide Evolutive)',
+                        leggiCardPerExport('Ombra Giovinezza', 'numOmbraGiov', 'descOmbraGiov') +
+                        leggiCardPerExport('Ombra Maturità', 'numOmbraMat', 'descOmbraMat') +
+                        leggiCardPerExport('Ombra Principale', 'numOmbraPrinc', 'descOmbraPrinc')
+                    )}
                 </div>
 
-                <div>
-                    <div class="export-sezione-titolo">Destino e Carattere</div>
-                    ${leggiCardPerExport('Giorno di Nascita', 'numGiornoIsolato', 'descGiornoIsolato')}
-                    ${leggiCardPerExport('Destino', 'numCammino', 'descCammino')}
-                    ${leggiCardPerExport('Anno Personale', 'numAnnoPers', 'descAnnoPers')}
-                    ${leggiCardPerExport('Giorno Personale', 'numGiornoPers', 'descGiornoPers')}
-                </div>
-
-                <div>
-                    <div class="export-sezione-titolo">Le Ombre (Sfide Evolutive)</div>
-                    ${leggiCardPerExport('Ombra Giovinezza', 'numOmbraGiov', 'descOmbraGiov')}
-                    ${leggiCardPerExport('Ombra Maturità', 'numOmbraMat', 'descOmbraMat')}
-                    ${leggiCardPerExport('Ombra Principale', 'numOmbraPrinc', 'descOmbraPrinc')}
+                <div class="export-col">
+                    ${creaSezioneExport('Le 3 Influenze Fondamentali',
+                        leggiCardPerExport('Mese', 'numCicloForm', 'descCicloForm', "L'Impronta della Relazione e della Memoria") +
+                        leggiCardPerExport('Giorno', 'numCicloProd', 'descCicloProd', "L'Impronta d'Azione e il Talento Pratico") +
+                        leggiCardPerExport('Anno', 'numCicloConc', 'descCicloConc', "La Vibrazione di Sfondo e la Visione")
+                    )}
+                    ${creaSezioneExport('I 4 Cicli di Realizzazione',
+                        leggiCardPerExport('1° - Ciclo Formativo', 'numCiclo1', 'descCiclo1', eta1) +
+                        leggiCardPerExport('2° - Ciclo della Crescita', 'numCiclo2', 'descCiclo2', eta2) +
+                        leggiCardPerExport('3° - Ciclo della Produttività', 'numCiclo3', 'descCiclo3', eta3) +
+                        leggiCardPerExport('4° - Ciclo della Raccolta', 'numCiclo4', 'descCiclo4', eta4)
+                    )}
+                    ${creaSezioneExport("Il Punto d'Arrivo",
+                        leggiCardPerExport('Quintessenza', 'numQuintessenza', 'descQuintessenza')
+                    )}
                 </div>
             </div>
 
-            <div class="export-col">
-                <div>
-                    <div class="export-sezione-titolo">Le 3 Influenze Fondamentali</div>
-                    ${leggiCardPerExport('Mese', 'numCicloForm', 'descCicloForm', "L'Impronta della Relazione e della Memoria")}
-                    ${leggiCardPerExport('Giorno', 'numCicloProd', 'descCicloProd', "L'Impronta d'Azione e il Talento Pratico")}
-                    ${leggiCardPerExport('Anno', 'numCicloConc', 'descCicloConc', "La Vibrazione di Sfondo e la Visione")}
-                </div>
-
-                <div>
-                    <div class="export-sezione-titolo">I 4 Cicli di Realizzazione</div>
-                    ${leggiCardPerExport('1° - Ciclo Formativo', 'numCiclo1', 'descCiclo1', eta1)}
-                    ${leggiCardPerExport('2° - Ciclo della Crescita', 'numCiclo2', 'descCiclo2', eta2)}
-                    ${leggiCardPerExport('3° - Ciclo della Produttività', 'numCiclo3', 'descCiclo3', eta3)}
-                    ${leggiCardPerExport('4° - Ciclo della Raccolta', 'numCiclo4', 'descCiclo4', eta4)}
-                </div>
-
-                <div>
-                    <div class="export-sezione-titolo">Il Punto d'Arrivo</div>
-                    ${leggiCardPerExport('Quintessenza', 'numQuintessenza', 'descQuintessenza')}
-                </div>
+            <div class="export-footer-wrap">
+                <svg class="export-infinity" viewBox="0 0 120 50" fill="none">
+                    <path d="M34 25 C34 11, 10 11, 10 25 C10 39, 34 39, 60 25 C86 11, 110 11, 110 25 C110 39, 86 39, 60 25 Z"
+                          stroke="#c89d3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="export-footer">Numerosophia</div>
             </div>
         </div>
 
-        <div class="export-footer">NUMEROSOPHIA</div>
+        <svg class="export-decor-bottom" viewBox="0 0 900 135" preserveAspectRatio="none" fill="none">
+            <path d="M0 78 Q225 42 450 86 T900 66 L900 135 L0 135 Z" fill="#173a6b" opacity="0.24"/>
+            <path d="M0 96 Q225 66 450 104 T900 84 L900 135 L0 135 Z" fill="#0f2950" opacity="0.48"/>
+            <path d="M0 74 Q225 38 450 82 T900 62" stroke="#c89d3c" stroke-width="3"/>
+            <path d="M450 18 C425 44, 412 68, 450 92 C488 68, 475 44, 450 18 Z" fill="#e6c46d" stroke="#b68a2c" stroke-width="2"/>
+            <path d="M450 32 C400 42, 376 66, 396 86 C420 90, 440 76, 450 58 Z" fill="#f3d98e" stroke="#b68a2c" stroke-width="1.5"/>
+            <path d="M450 32 C500 42, 524 66, 504 86 C480 90, 460 76, 450 58 Z" fill="#f3d98e" stroke="#b68a2c" stroke-width="1.5"/>
+        </svg>
     `;
     return { wrap, fileName: `Numerosophia_${titoloNome.replace(/\s+/g, '_')}` };
 }
