@@ -3687,6 +3687,32 @@ function creaElementoExport() {
     return { wrap, fileName: `Numerosophia_${titoloNome.replace(/\s+/g, '_')}` };
 }
 
+function attendiImmagini(container, timeoutMs = 4000) {
+    const imgs = Array.from(container.querySelectorAll('img'));
+    if (!imgs.length) return Promise.resolve();
+
+    return Promise.all(imgs.map((img) => {
+        if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+
+        return new Promise((resolve) => {
+            let done = false;
+            const finish = () => {
+                if (done) return;
+                done = true;
+                clearTimeout(timer);
+                img.removeEventListener('load', finish);
+                img.removeEventListener('error', finish);
+                resolve();
+            };
+            const timer = setTimeout(finish, timeoutMs);
+            img.addEventListener('load', finish, { once: true });
+            img.addEventListener('error', finish, { once: true });
+        });
+    }));
+}
+
+
+
 async function esportaQuadro(formato) {
     chiudiModaleEsporta();
     if (typeof html2canvas === 'undefined') {
