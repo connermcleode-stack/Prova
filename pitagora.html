@@ -1403,12 +1403,12 @@ button[onclick="eseguiCalcoloCompleto()"] {
     left: -9999px;
     top: 0;
     width: 900px;
-    padding: 28px 34px 26px 34px;
+    padding: 26px 32px 24px 32px;
     background:
-        radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.16) 0%, transparent 28%),
-        radial-gradient(circle at 92% 10%, rgba(14, 42, 85, 0.12) 0%, transparent 30%),
-        linear-gradient(180deg, #fbf6ea 0%, #f7efe0 55%, #f2e7d2 100%);
-    color: #1f2937;
+        radial-gradient(circle at 10% 8%, rgba(244, 211, 122, 0.35) 0%, transparent 26%),
+        radial-gradient(circle at 92% 7%, rgba(16, 46, 92, 0.22) 0%, transparent 32%),
+        linear-gradient(180deg, #fcf6e8 0%, #f8eed8 52%, #f1e3c7 100%);
+    color: #162846;
     font-family: 'Montserrat', sans-serif;
     box-sizing: border-box;
     overflow: hidden;
@@ -1423,19 +1423,19 @@ button[onclick="eseguiCalcoloCompleto()"] {
 }
 
 .export-decor-top-left {
-    top: 8px;
-    left: 10px;
-    width: 175px;
-    height: 175px;
-    opacity: 0.92;
+    top: 6px;
+    left: 8px;
+    width: 184px;
+    height: 184px;
+    opacity: 0.98;
 }
 
 .export-decor-top-right {
     top: 0;
     right: 0;
-    width: 250px;
-    height: 165px;
-    opacity: 0.95;
+    width: 280px;
+    height: 180px;
+    opacity: 1;
 }
 
 .export-decor-bottom {
@@ -1443,7 +1443,7 @@ button[onclick="eseguiCalcoloCompleto()"] {
     right: 0;
     bottom: 0;
     width: 100%;
-    height: 135px;
+    height: 156px;
 }
 
 .export-content {
@@ -1468,48 +1468,52 @@ button[onclick="eseguiCalcoloCompleto()"] {
     line-height: 1.12;
 }
 
-.export-divider {
+.export-data-wrap {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 340px;
-    margin: 8px auto 6px auto;
+    gap: 14px;
+    margin: 4px auto 5px auto;
 }
 
-.export-divider::before,
-.export-divider::after {
-    content: '';
-    flex: 1;
-    height: 1.2px;
-    background: linear-gradient(90deg, transparent, #c59b3c);
+.export-data-line {
+    width: 120px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #c79a38 75%, #e5be5a);
+    position: relative;
 }
 
-.export-divider::after {
-    background: linear-gradient(90deg, #c59b3c, transparent);
+.export-data-line.right {
+    background: linear-gradient(270deg, transparent, #c79a38 75%, #e5be5a);
 }
 
-.export-divider-diamond {
-    width: 7px;
-    height: 7px;
-    background: #d4af37;
-    transform: rotate(45deg);
-    margin: 0 8px;
+.export-data-line::after,
+.export-data-line.right::before {
+    content: '◆';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-54%);
+    font-size: 9px;
+    color: #b88928;
 }
+
+.export-data-line::after { right: -4px; }
+.export-data-line.right::before { left: -4px; }
 
 .export-data {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 20px;
-    font-weight: 500;
-    color: #162e54;
-    margin: 0 0 4px 0;
-    letter-spacing: 1.2px;
+    font-family: 'Cinzel', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: #0e2a55;
+    margin: 0;
+    letter-spacing: 1.4px;
 }
 
 .export-sottotitolo {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: 24px;
-    color: #263d61;
+    font-size: 27px;
+    color: #183259;
     margin: 0;
 }
 
@@ -1528,28 +1532,42 @@ button[onclick="eseguiCalcoloCompleto()"] {
 
 .export-box {
     position: relative;
-    padding: 24px 12px 10px 12px;
-    border-radius: 18px;
-    border: 1.6px solid rgba(196, 155, 62, 0.85);
-    background: linear-gradient(180deg, rgba(255, 252, 245, 0.92) 0%, rgba(250, 241, 222, 0.92) 100%);
-    box-shadow: 0 6px 16px rgba(120, 92, 34, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+    padding: 25px 12px 10px 12px;
+    border-radius: 20px;
+    border: 1.8px solid rgba(196, 152, 54, 0.92);
+    background: linear-gradient(180deg, rgba(255, 250, 238, 0.95) 0%, rgba(248, 236, 208, 0.95) 100%);
+    box-shadow: 0 7px 18px rgba(112, 82, 24, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.72);
 }
 
 .export-sezione-pill {
     position: absolute;
-    top: -15px;
+    top: -16px;
     left: 50%;
     transform: translateX(-50%);
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 5px 18px;
+    gap: 9px;
+    padding: 6px 20px;
     border-radius: 999px;
-    background: linear-gradient(180deg, #163a6d 0%, #0b2244 100%);
-    border: 1.5px solid #d4af37;
-    box-shadow: 0 3px 8px rgba(11, 34, 68, 0.25);
+    background: linear-gradient(180deg, #1b437a 0%, #0b2244 100%);
+    border: 1.8px solid #d9b14c;
+    box-shadow: 0 3px 10px rgba(11, 34, 68, 0.28);
     white-space: nowrap;
 }
+
+.export-sezione-pill::before,
+.export-sezione-pill::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 14px;
+    height: 1.5px;
+    background: #cfa23e;
+    transform: translateY(-50%);
+}
+
+.export-sezione-pill::before { left: -16px; }
+.export-sezione-pill::after { right: -16px; }
 
 .export-sezione-titolo {
     font-family: 'Cinzel', serif;
@@ -1580,7 +1598,7 @@ button[onclick="eseguiCalcoloCompleto()"] {
 }
 
 .export-card + .export-card {
-    border-top: 1px solid rgba(196, 155, 62, 0.35);
+    border-top: 1.2px solid rgba(194, 148, 48, 0.42);
     border-top-left-radius: 0;
     border-top-right-radius: 0;
     padding-top: 11px;
@@ -1608,19 +1626,19 @@ button[onclick="eseguiCalcoloCompleto()"] {
 }
 
 .export-num {
-    min-width: 44px;
-    height: 44px;
+    min-width: 48px;
+    height: 48px;
     padding: 0 8px;
     border-radius: 999px;
-    border: 2px solid #cfa548;
-    background: radial-gradient(circle at 35% 30%, #fffdf8 0%, #f5e6c4 100%);
-    color: #132c52;
-    font-size: 16px;
+    border: 2.4px solid #c99c39;
+    background: radial-gradient(circle at 35% 28%, #ffffff 0%, #f5e4bd 100%);
+    color: #112a4e;
+    font-size: 17px;
     font-weight: 700;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    box-shadow: 0 2px 5px rgba(140, 102, 24, 0.16), inset 0 1px 2px rgba(255, 255, 255, 0.95);
 }
 
 .export-img {
@@ -1641,52 +1659,58 @@ button[onclick="eseguiCalcoloCompleto()"] {
 
 .export-archetipo {
     font-family: 'Montserrat', sans-serif;
-    font-size: 16.5px;
+    font-size: 17px;
     font-weight: 600;
-    color: #0e2445;
+    color: #0d2342;
     line-height: 1.18;
 }
 
 .export-note {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: 14.5px;
-    color: #2f4363;
-    line-height: 1.2;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: #1d3557;
+    line-height: 1.22;
     margin-top: 3px;
 }
 
 .export-footer-wrap {
     position: relative;
-    margin-top: 14px;
-    padding: 6px 0 38px 0;
+    margin-top: 12px;
+    padding: 4px 0 58px 0;
     text-align: center;
 }
 
 .export-infinity {
-    width: 96px;
-    height: 40px;
+    width: 118px;
+    height: 48px;
     display: block;
-    margin: 0 auto 4px auto;
+    margin: 0 auto 2px auto;
 }
 
 .export-footer {
     display: inline-flex;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: 28px;
+    font-size: 32px;
+    font-weight: 600;
     letter-spacing: 1px;
-    color: #0e2a55;
+    color: #0d274d;
 }
 
 .export-footer::before,
 .export-footer::after {
     content: '';
-    width: 68px;
-    height: 1.2px;
-    background: #c59b3c;
+    width: 82px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #c59735);
+}
+
+.export-footer::after {
+    background: linear-gradient(270deg, transparent, #c59735);
 }
 
 
@@ -3534,24 +3558,21 @@ function leggiCardPerExport(label, idNum, idDesc, extraSottotitolo = '') {
     const imgEl = descEl ? descEl.querySelector('img') : null;
     const imgSrc = risolviUrlCarta(imgEl, num);
 
-    let titolo = '';
+let titolo = '';
     let notaOmbra = '';
     if (descEl) {
         const tEl = descEl.querySelector('.titolo-archetipo, .archetipo-nome, .info-responso, h4');
-        const rawTitolo = tEl ? tEl.innerText.trim() : '';
+        const rawTitolo = tEl ? tEl.textContent.replace(/\s+/g, ' ').trim() : '';
         const matchParentesi = rawTitolo.match(/\(([^)]+)\)/);
         titolo = rawTitolo.replace(/\s*\([^)]*\)/g, '').trim();
         if (matchParentesi) notaOmbra = `(${matchParentesi[1].trim()})`;
     }
 
-    let nota = extraSottotitolo;
-    if (!nota) {
-        if (notaOmbra) {
-            nota = notaOmbra;
-        } else if (descEl) {
-            const sEl = descEl.querySelector('.card-sottotitolo, .sottotitolo-archetipo');
-            if (sEl) nota = sEl.innerText.trim();
-        }
+    let nota = extraSottotitolo || notaOmbra;
+    if (!nota && descEl) {
+        const sEl = descEl.querySelector('.card-sottotitolo, .sottotitolo-archetipo');
+        if (sEl) nota = sEl.textContent.replace(/\s+/g, ' ').trim();
+    }
     }
 
     const isFileProtocol = window.location.protocol === 'file:';
