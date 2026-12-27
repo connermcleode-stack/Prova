@@ -3710,15 +3710,72 @@ async function esportaQuadro(formato) {
     const { wrap, fileName } = creaElementoExport();
     document.body.appendChild(wrap);
 
-    try {
+   try {
         await attendiImmagini(wrap);
 
         const isFileProtocol = window.location.protocol === 'file:';
         const canvas = await html2canvas(wrap, {
             scale: 2,
+            width: 900,
+            windowWidth: 900,
             useCORS: !isFileProtocol,
             allowTaint: isFileProtocol,
-            backgroundColor: '#ffffff'
+            backgroundColor: '#f7eed9',
+            onclone: (clonedDoc) => {
+                const sheet = clonedDoc.querySelector('.export-sheet');
+                if (sheet) {
+                    sheet.style.cssText += `
+                        position:relative !important;
+                        left:0 !important;
+                        top:0 !important;
+                        width:900px !important;
+                        min-width:900px !important;
+                        max-width:900px !important;
+                        height:1560px !important;
+                        overflow:hidden !important;
+                        box-sizing:border-box !important;
+                    `;
+                }
+
+                const tl = clonedDoc.querySelector('.export-decor-top-left');
+                if (tl) {
+                    tl.style.cssText = `
+                        position:absolute !important; top:-22px !important; left:-26px !important;
+                        width:210px !important; height:210px !important; max-width:none !important;
+                        object-fit:contain !important; pointer-events:none !important; z-index:0 !important;
+                        mix-blend-mode:multiply !important;
+                    `;
+                }
+
+                const tr = clonedDoc.querySelector('.export-decor-top-right');
+                if (tr) {
+                    tr.style.cssText = `
+                        position:absolute !important; top:0 !important; right:0 !important;
+                        width:310px !important; height:195px !important; max-width:none !important;
+                        object-fit:cover !important; object-position:right top !important;
+                        pointer-events:none !important; z-index:0 !important;
+                    `;
+                }
+
+                const inf = clonedDoc.querySelector('.export-infinity-img');
+                if (inf) {
+                    inf.style.cssText = `
+                        width:140px !important; height:auto !important; max-width:none !important;
+                        display:block !important; margin:0 auto 6px auto !important;
+                        mix-blend-mode:multiply !important;
+                    `;
+                }
+
+                const bw = clonedDoc.querySelector('.export-decor-bottom');
+                if (bw) {
+                    bw.style.cssText = `
+                        position:absolute !important; left:0 !important; bottom:0 !important;
+                        width:900px !important; height:170px !important; max-width:none !important;
+                        object-fit:cover !important; object-position:center bottom !important;
+                        pointer-events:none !important; z-index:0 !important;
+                    `;
+                }
+            }
         });
 
         if (formato === 'png') {
