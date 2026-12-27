@@ -1403,7 +1403,8 @@ button[onclick="eseguiCalcoloCompleto()"] {
     left: -9999px;
     top: 0;
     width: 900px;
-    padding: 28px 34px 168px 34px;
+    min-height: 1520px;
+    padding: 36px 34px 190px 34px;
     background:
         radial-gradient(circle at 12% 8%, rgba(244, 211, 122, 0.28) 0%, transparent 28%),
         radial-gradient(circle at 92% 6%, rgba(16, 46, 92, 0.22) 0%, transparent 34%),
@@ -1414,42 +1415,53 @@ button[onclick="eseguiCalcoloCompleto()"] {
     overflow: hidden;
 }
 
-.export-decor-top-left {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 225px;
-    height: auto;
+.export-decor-top-left,
+.export-decor-top-right,
+.export-decor-bottom {
+    position: absolute !important;
     pointer-events: none;
     z-index: 0;
+    max-width: none !important;
+}
+
+.export-decor-top-left {
+    top: -18px !important;
+    left: -24px !important;
+    width: 210px !important;
+    height: 210px !important;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: radial-gradient(circle, #000 62%, transparent 100%);
+    mask-image: radial-gradient(circle, #000 62%, transparent 100%);
 }
 
 .export-decor-top-right {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 310px;
-    height: auto;
-    pointer-events: none;
-    z-index: 0;
+    top: 0 !important;
+    right: 0 !important;
+    width: 300px !important;
+    height: 195px !important;
+    object-fit: cover;
+    object-position: right top;
+    border-bottom-left-radius: 140px;
+    -webkit-mask-image: linear-gradient(225deg, #000 58%, transparent 96%);
+    mask-image: linear-gradient(225deg, #000 58%, transparent 96%);
 }
 
 .export-decor-bottom {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100%;
-    height: 168px;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 900px !important;
+    height: 175px !important;
     object-fit: cover;
     object-position: center bottom;
-    pointer-events: none;
-    z-index: 0;
+    -webkit-mask-image: linear-gradient(to top, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to top, #000 72%, transparent 100%);
 }
 
 .export-content {
     position: relative;
-    z-index: 1;
+    z-index: 2;
 }
 
 .export-header {
@@ -1662,10 +1674,11 @@ button[onclick="eseguiCalcoloCompleto()"] {
 }
 
 .export-infinity-img {
-    width: 150px;
-    height: auto;
+    width: 140px !important;
+    height: auto !important;
     display: block;
     margin: 0 auto 6px auto;
+    mix-blend-mode: multiply;
 }
 
 .export-footer {
