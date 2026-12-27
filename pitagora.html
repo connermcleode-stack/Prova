@@ -3611,8 +3611,8 @@ function creaElementoExport() {
     const wrap = document.createElement('div');
     wrap.className = 'export-sheet';
     wrap.innerHTML = `
-        <img class="export-top-left" src="./decor/top-left.png" alt="" onerror="this.style.display='none';">
-        <img class="export-top-right" src="./decor/top-right.png" alt="" onerror="this.style.display='none';">
+        <img class="export-decor-top-left" src="./decor/top-left.png" alt="" onerror="this.style.display='none';">
+        <img class="export-decor-top-right" src="./decor/top-right.png" alt="" onerror="this.style.display='none';">
 
         <div class="export-content">
             <div class="export-header">
@@ -3669,7 +3669,7 @@ function creaElementoExport() {
             </div>
         </div>
 
-        <img class="export-bottom" src="./decor/bottom-waves.png" alt="" onerror="this.style.display='none';">
+        <img class="export-decor-bottom" src="./decor/bottom-waves.png" alt="" onerror="this.style.display='none';">
     `;
     return { wrap, fileName: `Numerosophia_${titoloNome.replace(/\s+/g, '_')}` };
 }
@@ -3721,62 +3721,52 @@ async function esportaQuadro(formato) {
             useCORS: !isFileProtocol,
             allowTaint: isFileProtocol,
             backgroundColor: '#f7eed9',
-            onclone: (clonedDoc) => {
-                const sheet = clonedDoc.querySelector('.export-sheet');
-                if (sheet) {
-                    sheet.style.cssText += `
-                        position:relative !important;
-                        left:0 !important;
-                        top:0 !important;
-                        width:900px !important;
-                        min-width:900px !important;
-                        max-width:900px !important;
-                        height:1560px !important;
-                        overflow:hidden !important;
-                        box-sizing:border-box !important;
-                    `;
-                }
+onclone: (clonedDoc) => {
+    const sheet = clonedDoc.querySelector('.export-sheet');
+    if (sheet) {
+        sheet.style.position = 'relative';
+        sheet.style.left = '0';
+        sheet.style.top = '0';
+        sheet.style.width = '900px';
+        sheet.style.minWidth = '900px';
+        sheet.style.maxWidth = '900px';
+        sheet.style.height = '1560px';
+        sheet.style.overflow = 'hidden';
+        sheet.style.boxSizing = 'border-box';
+    }
 
-                const tl = clonedDoc.querySelector('.export-decor-top-left');
-                if (tl) {
-                    tl.style.cssText = `
-                        position:absolute !important; top:-22px !important; left:-26px !important;
-                        width:210px !important; height:210px !important; max-width:none !important;
-                        object-fit:contain !important; pointer-events:none !important; z-index:0 !important;
-                        mix-blend-mode:multiply !important;
-                    `;
-                }
+    const setImgStyle = (selector, css) => {
+        const el = clonedDoc.querySelector(selector);
+        if (el) el.style.cssText = css;
+    };
 
-                const tr = clonedDoc.querySelector('.export-decor-top-right');
-                if (tr) {
-                    tr.style.cssText = `
-                        position:absolute !important; top:0 !important; right:0 !important;
-                        width:310px !important; height:195px !important; max-width:none !important;
-                        object-fit:cover !important; object-position:right top !important;
-                        pointer-events:none !important; z-index:0 !important;
-                    `;
-                }
+    setImgStyle('.export-decor-top-left', `
+        position:absolute; top:-22px; left:-26px;
+        width:210px; height:210px; max-width:none;
+        object-fit:contain; pointer-events:none; z-index:0;
+        mix-blend-mode:multiply;
+    `);
 
-                const inf = clonedDoc.querySelector('.export-infinity-img');
-                if (inf) {
-                    inf.style.cssText = `
-                        width:140px !important; height:auto !important; max-width:none !important;
-                        display:block !important; margin:0 auto 6px auto !important;
-                        mix-blend-mode:multiply !important;
-                    `;
-                }
+    setImgStyle('.export-decor-top-right', `
+        position:absolute; top:0; right:0;
+        width:310px; height:195px; max-width:none;
+        object-fit:cover; object-position:right top;
+        pointer-events:none; z-index:0;
+    `);
 
-                const bw = clonedDoc.querySelector('.export-decor-bottom');
-                if (bw) {
-                    bw.style.cssText = `
-                        position:absolute !important; left:0 !important; bottom:0 !important;
-                        width:900px !important; height:170px !important; max-width:none !important;
-                        object-fit:cover !important; object-position:center bottom !important;
-                        pointer-events:none !important; z-index:0 !important;
-                    `;
-                }
-            }
-        });
+    setImgStyle('.export-infinity-img', `
+        width:140px; height:auto; max-width:none;
+        display:block; margin:0 auto 6px auto;
+        mix-blend-mode:multiply;
+    `);
+
+    setImgStyle('.export-decor-bottom', `
+        position:absolute; left:0; bottom:0;
+        width:900px; height:170px; max-width:none;
+        object-fit:cover; object-position:center bottom;
+        pointer-events:none; z-index:0;
+    `);
+}
 
         if (formato === 'png') {
             const link = document.createElement('a');
