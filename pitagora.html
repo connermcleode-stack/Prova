@@ -1403,47 +1403,48 @@ button[onclick="eseguiCalcoloCompleto()"] {
     left: -9999px;
     top: 0;
     width: 900px;
-    padding: 26px 32px 24px 32px;
+    padding: 28px 34px 168px 34px;
     background:
-        radial-gradient(circle at 10% 8%, rgba(244, 211, 122, 0.35) 0%, transparent 26%),
-        radial-gradient(circle at 92% 7%, rgba(16, 46, 92, 0.22) 0%, transparent 32%),
-        linear-gradient(180deg, #fcf6e8 0%, #f8eed8 52%, #f1e3c7 100%);
+        radial-gradient(circle at 12% 8%, rgba(244, 211, 122, 0.28) 0%, transparent 28%),
+        radial-gradient(circle at 92% 6%, rgba(16, 46, 92, 0.22) 0%, transparent 34%),
+        linear-gradient(180deg, #fcf7ec 0%, #f7eed9 55%, #efe2c6 100%);
     color: #162846;
     font-family: 'Montserrat', sans-serif;
     box-sizing: border-box;
     overflow: hidden;
 }
 
-.export-decor-top-left,
-.export-decor-top-right,
-.export-decor-bottom {
+.export-decor-top-left {
     position: absolute;
+    top: 0;
+    left: 0;
+    width: 225px;
+    height: auto;
     pointer-events: none;
     z-index: 0;
 }
 
-.export-decor-top-left {
-    top: 6px;
-    left: 8px;
-    width: 184px;
-    height: 184px;
-    opacity: 0.98;
-}
-
 .export-decor-top-right {
+    position: absolute;
     top: 0;
     right: 0;
-    width: 280px;
-    height: 180px;
-    opacity: 1;
+    width: 310px;
+    height: auto;
+    pointer-events: none;
+    z-index: 0;
 }
 
 .export-decor-bottom {
+    position: absolute;
     left: 0;
     right: 0;
     bottom: 0;
     width: 100%;
-    height: 156px;
+    height: 168px;
+    object-fit: cover;
+    object-position: center bottom;
+    pointer-events: none;
+    z-index: 0;
 }
 
 .export-content {
@@ -1453,13 +1454,13 @@ button[onclick="eseguiCalcoloCompleto()"] {
 
 .export-header {
     text-align: center;
-    padding: 6px 90px 18px 90px;
+    padding: 8px 140px 18px 140px;
     margin-bottom: 14px;
 }
 
 .export-nome {
     font-family: 'Cinzel', serif;
-    font-size: 38px;
+    font-size: 40px;
     font-weight: 600;
     letter-spacing: 2.2px;
     color: #0e2a55;
@@ -1473,36 +1474,36 @@ button[onclick="eseguiCalcoloCompleto()"] {
     align-items: center;
     justify-content: center;
     gap: 14px;
-    margin: 4px auto 5px auto;
+    margin: 8px auto 6px auto;
 }
 
 .export-data-line {
-    width: 120px;
+    width: 118px;
     height: 1.5px;
-    background: linear-gradient(90deg, transparent, #c79a38 75%, #e5be5a);
+    background: linear-gradient(90deg, transparent, #c79a38 85%, #e5be5a);
     position: relative;
 }
 
 .export-data-line.right {
-    background: linear-gradient(270deg, transparent, #c79a38 75%, #e5be5a);
+    background: linear-gradient(270deg, transparent, #c79a38 85%, #e5be5a);
 }
 
 .export-data-line::after,
 .export-data-line.right::before {
-    content: '◆';
+    content: '✦';
     position: absolute;
     top: 50%;
     transform: translateY(-54%);
-    font-size: 9px;
-    color: #b88928;
+    font-size: 11px;
+    color: #c89d3c;
 }
 
-.export-data-line::after { right: -4px; }
-.export-data-line.right::before { left: -4px; }
+.export-data-line::after { right: -10px; }
+.export-data-line.right::before { left: -10px; }
 
 .export-data {
     font-family: 'Cinzel', serif;
-    font-size: 26px;
+    font-size: 27px;
     font-weight: 600;
     color: #0e2a55;
     margin: 0;
@@ -1512,7 +1513,7 @@ button[onclick="eseguiCalcoloCompleto()"] {
 .export-sottotitolo {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: 27px;
+    font-size: 28px;
     color: #183259;
     margin: 0;
 }
@@ -1520,23 +1521,23 @@ button[onclick="eseguiCalcoloCompleto()"] {
 .export-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 20px 22px;
+    gap: 22px 22px;
     align-items: start;
 }
 
 .export-col {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 20px;
 }
 
 .export-box {
     position: relative;
-    padding: 25px 12px 10px 12px;
+    padding: 26px 12px 10px 12px;
     border-radius: 20px;
-    border: 1.8px solid rgba(196, 152, 54, 0.92);
-    background: linear-gradient(180deg, rgba(255, 250, 238, 0.95) 0%, rgba(248, 236, 208, 0.95) 100%);
-    box-shadow: 0 7px 18px rgba(112, 82, 24, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.72);
+    border: 1.6px solid rgba(196, 152, 54, 0.85);
+    background: linear-gradient(180deg, rgba(255, 251, 241, 0.94) 0%, rgba(248, 237, 211, 0.94) 100%);
+    box-shadow: 0 7px 18px rgba(112, 82, 24, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.72);
 }
 
 .export-sezione-pill {
@@ -1550,24 +1551,10 @@ button[onclick="eseguiCalcoloCompleto()"] {
     padding: 6px 20px;
     border-radius: 999px;
     background: linear-gradient(180deg, #1b437a 0%, #0b2244 100%);
-    border: 1.8px solid #d9b14c;
-    box-shadow: 0 3px 10px rgba(11, 34, 68, 0.28);
+    border: 1.6px solid #d9b14c;
+    box-shadow: 0 3px 10px rgba(11, 34, 68, 0.25);
     white-space: nowrap;
 }
-
-.export-sezione-pill::before,
-.export-sezione-pill::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    width: 14px;
-    height: 1.5px;
-    background: #cfa23e;
-    transform: translateY(-50%);
-}
-
-.export-sezione-pill::before { left: -16px; }
-.export-sezione-pill::after { right: -16px; }
 
 .export-sezione-titolo {
     font-family: 'Cinzel', serif;
@@ -1591,16 +1578,10 @@ button[onclick="eseguiCalcoloCompleto()"] {
     align-items: center;
     gap: 12px;
     padding: 9px 10px;
-    border-radius: 10px;
-    background: transparent;
-    border: none;
-    box-shadow: none;
 }
 
 .export-card + .export-card {
-    border-top: 1.2px solid rgba(194, 148, 48, 0.42);
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
+    border-top: 1.2px solid rgba(194, 148, 48, 0.35);
     padding-top: 11px;
 }
 
@@ -1610,7 +1591,6 @@ button[onclick="eseguiCalcoloCompleto()"] {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     gap: 5px;
     text-align: center;
 }
@@ -1630,7 +1610,7 @@ button[onclick="eseguiCalcoloCompleto()"] {
     height: 48px;
     padding: 0 8px;
     border-radius: 999px;
-    border: 2.4px solid #c99c39;
+    border: 2.2px solid #c99c39;
     background: radial-gradient(circle at 35% 28%, #ffffff 0%, #f5e4bd 100%);
     color: #112a4e;
     font-size: 17px;
@@ -1638,7 +1618,6 @@ button[onclick="eseguiCalcoloCompleto()"] {
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 5px rgba(140, 102, 24, 0.16), inset 0 1px 2px rgba(255, 255, 255, 0.95);
 }
 
 .export-img {
@@ -1677,16 +1656,16 @@ button[onclick="eseguiCalcoloCompleto()"] {
 
 .export-footer-wrap {
     position: relative;
-    margin-top: 12px;
-    padding: 4px 0 58px 0;
+    margin-top: 14px;
+    padding: 8px 0 12px 0;
     text-align: center;
 }
 
-.export-infinity {
-    width: 118px;
-    height: 48px;
+.export-infinity-img {
+    width: 150px;
+    height: auto;
     display: block;
-    margin: 0 auto 2px auto;
+    margin: 0 auto 6px auto;
 }
 
 .export-footer {
@@ -1695,7 +1674,7 @@ button[onclick="eseguiCalcoloCompleto()"] {
     gap: 16px;
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: 32px;
+    font-size: 34px;
     font-weight: 600;
     letter-spacing: 1px;
     color: #0d274d;
@@ -1704,7 +1683,7 @@ button[onclick="eseguiCalcoloCompleto()"] {
 .export-footer::before,
 .export-footer::after {
     content: '';
-    width: 82px;
+    width: 86px;
     height: 1.5px;
     background: linear-gradient(90deg, transparent, #c59735);
 }
@@ -1712,7 +1691,6 @@ button[onclick="eseguiCalcoloCompleto()"] {
 .export-footer::after {
     background: linear-gradient(270deg, transparent, #c59735);
 }
-
 
     </style> 
 
@@ -3620,50 +3598,8 @@ function creaElementoExport() {
     const wrap = document.createElement('div');
     wrap.className = 'export-sheet';
     wrap.innerHTML = `
-        <svg class="export-decor-top-left" viewBox="0 0 180 180" fill="none">
-            <defs>
-                <radialGradient id="goldGlowTL" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#fff6d1" stop-opacity="0.95"/>
-                    <stop offset="55%" stop-color="#e5be5a" stop-opacity="0.28"/>
-                    <stop offset="100%" stop-color="#c89d3c" stop-opacity="0"/>
-                </radialGradient>
-            </defs>
-            <circle cx="84" cy="84" r="72" fill="url(#goldGlowTL)"/>
-            <circle cx="84" cy="84" r="66" stroke="#c89d3c" stroke-width="1.6"/>
-            <circle cx="84" cy="84" r="61" stroke="#dfb95c" stroke-width="0.9"/>
-            <circle cx="84" cy="84" r="24" stroke="#c89d3c" stroke-width="1.2"/>
-            <circle cx="84" cy="60" r="24" stroke="#c89d3c" stroke-width="1.1"/>
-            <circle cx="104.8" cy="72" r="24" stroke="#c89d3c" stroke-width="1.1"/>
-            <circle cx="104.8" cy="96" r="24" stroke="#c89d3c" stroke-width="1.1"/>
-            <circle cx="84" cy="108" r="24" stroke="#c89d3c" stroke-width="1.1"/>
-            <circle cx="63.2" cy="96" r="24" stroke="#c89d3c" stroke-width="1.1"/>
-            <circle cx="63.2" cy="72" r="24" stroke="#c89d3c" stroke-width="1.1"/>
-            <circle cx="84" cy="84" r="6" fill="#f7e3a1"/>
-        </svg>
-
-        <svg class="export-decor-top-right" viewBox="0 0 320 190" fill="none">
-            <defs>
-                <linearGradient id="cosmicBlueTR" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#2c5994" stop-opacity="0.72"/>
-                    <stop offset="60%" stop-color="#14325e" stop-opacity="0.88"/>
-                    <stop offset="100%" stop-color="#0b1d3a" stop-opacity="0.95"/>
-                </linearGradient>
-                <linearGradient id="goldArcTR" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#f5dc93"/>
-                    <stop offset="55%" stop-color="#c99c39"/>
-                    <stop offset="100%" stop-color="#8f671c"/>
-                </linearGradient>
-            </defs>
-            <path d="M320 0 L110 0 C145 55, 185 110, 320 155 Z" fill="url(#cosmicBlueTR)"/>
-            <path d="M96 0 C134 62, 182 118, 320 166" stroke="url(#goldArcTR)" stroke-width="4.5" fill="none"/>
-            <path d="M126 0 C160 52, 204 102, 320 142" stroke="#f3d98e" stroke-width="2" fill="none"/>
-            <circle cx="252" cy="64" r="26" fill="#fff7dc" opacity="0.55"/>
-            <path d="M252 26 L258 58 L290 64 L258 70 L252 102 L246 70 L214 64 L246 58 Z" fill="#fff8e1"/>
-            <path d="M172 44 L175 54 L185 57 L175 60 L172 70 L169 60 L159 57 L169 54 Z" fill="#f3d98e"/>
-            <circle cx="215" cy="28" r="2.5" fill="#fff7dc"/>
-            <circle cx="292" cy="112" r="2.2" fill="#fff7dc"/>
-            <circle cx="236" cy="122" r="1.8" fill="#f3d98e"/>
-        </svg>
+        <img class="export-top-left" src="./decor/top-left.png" alt="" onerror="this.style.display='none';">
+        <img class="export-top-right" src="./decor/top-right.png" alt="" onerror="this.style.display='none';">
 
         <div class="export-content">
             <div class="export-header">
@@ -3715,43 +3651,12 @@ function creaElementoExport() {
             </div>
 
             <div class="export-footer-wrap">
-                <svg class="export-infinity" viewBox="0 0 140 60" fill="none">
-                    <defs>
-                        <linearGradient id="goldInf" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#f7e3a1"/>
-                            <stop offset="50%" stop-color="#c99c39"/>
-                            <stop offset="100%" stop-color="#8b6318"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M40 30 C40 12, 12 12, 12 30 C12 48, 40 48, 70 30 C100 12, 128 12, 128 30 C128 48, 100 48, 70 30 Z"
-                          stroke="url(#goldInf)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+                <img class="export-infinity-img" src="./decor/infinity.png" alt="" onerror="this.style.display='none';">
                 <div class="export-footer">Numerosophia</div>
             </div>
         </div>
 
-        <svg class="export-decor-bottom" viewBox="0 0 900 165" preserveAspectRatio="none" fill="none">
-            <defs>
-                <linearGradient id="waveBlueDeep" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#0f2b54"/>
-                    <stop offset="50%" stop-color="#1d4982"/>
-                    <stop offset="100%" stop-color="#0f2b54"/>
-                </linearGradient>
-                <linearGradient id="lotusGold" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#fff3c4"/>
-                    <stop offset="55%" stop-color="#dfb552"/>
-                    <stop offset="100%" stop-color="#9b6f1e"/>
-                </linearGradient>
-            </defs>
-            <path d="M0 95 Q225 52 450 100 T900 78 L900 165 L0 165 Z" fill="url(#waveBlueDeep)" opacity="0.88"/>
-            <path d="M0 116 Q225 84 450 122 T900 104 L900 165 L0 165 Z" fill="#0b1f3d"/>
-            <path d="M0 90 Q225 48 450 96 T900 74" stroke="#e5be5a" stroke-width="4.5" fill="none"/>
-            <path d="M450 16 C422 50, 412 84, 450 118 C488 84, 478 50, 450 16 Z" fill="url(#lotusGold)" stroke="#9b6f1e" stroke-width="2.2"/>
-            <path d="M450 34 C394 46, 366 76, 392 106 C422 112, 440 94, 450 68 Z" fill="url(#lotusGold)" stroke="#9b6f1e" stroke-width="2"/>
-            <path d="M450 34 C506 46, 534 76, 508 106 C478 112, 460 94, 450 68 Z" fill="url(#lotusGold)" stroke="#9b6f1e" stroke-width="2"/>
-            <path d="M450 56 C356 76, 326 106, 368 126 C408 130, 434 114, 450 86 Z" fill="#f3d98e" stroke="#9b6f1e" stroke-width="1.8"/>
-            <path d="M450 56 C544 76, 574 106, 532 126 C492 130, 466 114, 450 86 Z" fill="#f3d98e" stroke="#9b6f1e" stroke-width="1.8"/>
-        </svg>
+        <img class="export-bottom" src="./decor/bottom-waves.png" alt="" onerror="this.style.display='none';">
     `;
     return { wrap, fileName: `Numerosophia_${titoloNome.replace(/\s+/g, '_')}` };
 }
