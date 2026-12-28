@@ -1403,8 +1403,8 @@ button[onclick="eseguiCalcoloCompleto()"] {
     left: -9999px;
     top: 0;
     width: 900px;
-    min-height: 1520px;
-    padding: 36px 34px 190px 34px;
+    min-height: 1580px;
+    padding: 36px 34px 250px 34px; /* più spazio in fondo per loto e onde */
     background:
         radial-gradient(circle at 12% 8%, rgba(244, 211, 122, 0.28) 0%, transparent 28%),
         radial-gradient(circle at 92% 6%, rgba(16, 46, 92, 0.22) 0%, transparent 34%),
@@ -1452,9 +1452,10 @@ button[onclick="eseguiCalcoloCompleto()"] {
     right: 0 !important;
     bottom: 0 !important;
     width: 900px !important;
-    height: 175px !important;
-    object-fit: cover;
-    object-position: center bottom;
+    height: auto !important;      /* mantiene le proporzioni del loto */
+    max-height: 220px !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
     -webkit-mask-image: linear-gradient(to top, #000 72%, transparent 100%);
     mask-image: linear-gradient(to top, #000 72%, transparent 100%);
 }
@@ -1668,16 +1669,17 @@ button[onclick="eseguiCalcoloCompleto()"] {
 
 .export-footer-wrap {
     position: relative;
-    margin-top: 14px;
-    padding: 8px 0 12px 0;
+    z-index: 3;                   /* sempre sopra alle decorazioni */
+    margin-top: 22px;
+    padding: 6px 0 18px 0;
     text-align: center;
 }
 
 .export-infinity-img {
-    width: 140px !important;
+    width: 145px !important;
     height: auto !important;
     display: block;
-    margin: 0 auto 6px auto;
+    margin: 0 auto 8px auto;
     mix-blend-mode: multiply;
 }
 
@@ -3730,7 +3732,8 @@ onclone: (clonedDoc) => {
         sheet.style.width = '900px';
         sheet.style.minWidth = '900px';
         sheet.style.maxWidth = '900px';
-        sheet.style.height = '1560px';
+        sheet.style.height = '1640px'; // un po' più spazio per separare infinito e loto
+        sheet.style.paddingBottom = '250px';
         sheet.style.overflow = 'hidden';
         sheet.style.boxSizing = 'border-box';
     }
@@ -3755,51 +3758,24 @@ onclone: (clonedDoc) => {
     `);
 
     setImgStyle('.export-infinity-img', `
-        width:140px; height:auto; max-width:none;
-        display:block; margin:0 auto 6px auto;
+        width:145px; height:auto; max-width:none;
+        display:block; margin:0 auto 8px auto;
         mix-blend-mode:multiply;
     `);
 
     setImgStyle('.export-decor-bottom', `
         position:absolute; left:0; bottom:0;
-        width:900px; height:170px; max-width:none;
-        object-fit:cover; object-position:center bottom;
-        pointer-events:none; z-index:0;
+        width:900px; height:auto; max-height:215px; max-width:none;
+        object-fit:contain; object-position:center bottom;
+        pointer-events:none; z-index:1;
     `);
-}
 
-});
-        if (formato === 'png') {
-            const link = document.createElement('a');
-            link.download = `${fileName}.png`;
-            link.href = canvas.toDataURL('image/png');
-            link.click();
-        } else if (formato === 'pdf') {
-            if (!window.jspdf || !window.jspdf.jsPDF) {
-                alert('Libreria PDF non caricata.');
-                return;
-            }
-            const { jsPDF } = window.jspdf;
-            const imgData = canvas.toDataURL('image/jpeg', 0.95);
-            const pdf = new jsPDF({
-                orientation: 'portrait',
-                unit: 'mm',
-                format: 'a4'
-            });
-            const pageW = pdf.internal.pageSize.getWidth();
-            const pageH = pdf.internal.pageSize.getHeight();
-            const imgH = (canvas.height * pageW) / canvas.width;
-
-            if (imgH <= pageH) {
-                pdf.addImage(imgData, 'JPEG', 0, (pageH - imgH) / 2, pageW, imgH);
-            } else {
-                const scaledW = (canvas.width * pageH) / canvas.height;
-                pdf.addImage(imgData, 'JPEG', (pageW - scaledW) / 2, 0, scaledW, pageH);
-            }
-            pdf.save(`${fileName}.pdf`);
-        }
-    } finally {
-        wrap.remove();
+    const footerWrap = clonedDoc.querySelector('.export-footer-wrap');
+    if (footerWrap) {
+        footerWrap.style.position = 'relative';
+        footerWrap.style.zIndex = '3';
+        footerWrap.style.marginTop = '22px';
+        footerWrap.style.padding = '6px 0 18px 0';
     }
 }
 </script>
