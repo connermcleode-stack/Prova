@@ -1549,8 +1549,8 @@ button[onclick="eseguiCalcoloCompleto()"] {
     padding: 26px 12px 10px 12px;
     border-radius: 20px;
     border: 1.6px solid rgba(196, 152, 54, 0.85);
-    background: linear-gradient(180deg, rgba(255, 251, 241, 0.94) 0%, rgba(248, 237, 211, 0.94) 100%);
-    box-shadow: 0 7px 18px rgba(112, 82, 24, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.72);
+    background: #fffdf8 !important; /* bianco avorio uniforme su tutti e 6 i riquadri */
+    box-shadow: 0 7px 18px rgba(112, 82, 24, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.85);
 }
 
 .export-sezione-pill {
@@ -3782,6 +3782,12 @@ if (footerWrap) {
     footerWrap.style.padding = '8px 0 68px 0';
     footerWrap.style.textAlign = 'center';
 }
+
+clonedDoc.querySelectorAll('.export-box').forEach((box) => {
+    box.style.background = '#fffdf8';
+    box.style.backgroundColor = '#fffdf8';
+});
+
             }
         });
 
