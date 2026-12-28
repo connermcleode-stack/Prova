@@ -1404,7 +1404,8 @@ button[onclick="eseguiCalcoloCompleto()"] {
     top: 0;
     width: 900px;
     min-height: 1580px;
-    padding: 36px 34px 230px 34px; /* più spazio in fondo per loto e onde */
+    height: auto;
+    padding: 32px 28px 225px 28px; /* spazio in fondo per loto e onde */
     background:
         radial-gradient(circle at 12% 8%, rgba(244, 211, 122, 0.28) 0%, transparent 28%),
         radial-gradient(circle at 92% 6%, rgba(16, 46, 92, 0.22) 0%, transparent 34%),
@@ -1452,7 +1453,7 @@ button[onclick="eseguiCalcoloCompleto()"] {
     right: 0 !important;
     bottom: 0 !important;
     width: 900px !important;
-    height: auto !important;      /* mantiene le proporzioni del loto */
+    height: auto !important;
     max-height: 220px !important;
     object-fit: contain !important;
     object-position: center bottom !important;
@@ -1534,14 +1535,14 @@ button[onclick="eseguiCalcoloCompleto()"] {
 .export-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 22px 22px;
+    gap: 20px 20px;
     align-items: start;
 }
 
 .export-col {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 18px;
 }
 
 .export-box {
@@ -1589,22 +1590,22 @@ button[onclick="eseguiCalcoloCompleto()"] {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 12px;
-    padding: 9px 10px;
+    gap: 14px;
+    padding: 11px 12px;
 }
 
 .export-card + .export-card {
     border-top: 1.2px solid rgba(194, 148, 48, 0.35);
-    padding-top: 11px;
+    padding-top: 12px;
 }
 
 .export-left {
-    width: 96px;
-    flex: 0 0 96px;
+    width: 102px;
+    flex: 0 0 102px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     text-align: center;
 }
 
@@ -1618,24 +1619,36 @@ button[onclick="eseguiCalcoloCompleto()"] {
     line-height: 1.15;
 }
 
+/* Cerchio identico per numeri singoli e maestri/karmici */
 .export-num {
-    min-width: 48px;
-    height: 48px;
-    padding: 0 8px;
-    border-radius: 999px;
+    width: 56px !important;
+    height: 56px !important;
+    min-width: 56px !important;
+    max-width: 56px !important;
+    flex: 0 0 56px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
     border: 2.2px solid #c99c39;
-    background: radial-gradient(circle at 35% 28%, #ffffff 0%, #f5e4bd 100%);
+    background: #fffdf8 !important;
     color: #112a4e;
     font-size: 17px;
     font-weight: 700;
+    line-height: 1;
     display: flex;
     align-items: center;
     justify-content: center;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+.export-num.is-slash {
+    font-size: 13.5px !important;
+    letter-spacing: -0.4px;
 }
 
 .export-img {
-    width: 56px;
-    height: 84px;
+    width: 62px;
+    height: 92px;
     object-fit: cover;
     border-radius: 6px;
     border: 1.5px solid #cfa548;
@@ -1651,7 +1664,7 @@ button[onclick="eseguiCalcoloCompleto()"] {
 
 .export-archetipo {
     font-family: 'Montserrat', sans-serif;
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 600;
     color: #0d2342;
     line-height: 1.18;
@@ -1660,7 +1673,7 @@ button[onclick="eseguiCalcoloCompleto()"] {
 .export-note {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: 15.5px;
+    font-size: 16px;
     font-weight: 600;
     color: #1d3557;
     line-height: 1.22;
@@ -3544,7 +3557,6 @@ function risolviUrlCarta(imgEl, numTesto) {
     if (!baseNum) return '';
     return new URL(`./carte/${baseNum}.png`, window.location.href).href;
 }
-
 function leggiCardPerExport(label, idNum, idDesc, extraSottotitolo = '') {
     const num = document.getElementById(idNum)?.innerText?.trim() || '';
     const descEl = document.getElementById(idDesc);
@@ -3553,7 +3565,7 @@ function leggiCardPerExport(label, idNum, idDesc, extraSottotitolo = '') {
     const imgEl = descEl ? descEl.querySelector('img') : null;
     const imgSrc = risolviUrlCarta(imgEl, num);
 
-let titolo = '';
+    let titolo = '';
     let notaOmbra = '';
     if (descEl) {
         const tEl = descEl.querySelector('.titolo-archetipo, .archetipo-nome, .info-responso, h4');
@@ -3571,12 +3583,13 @@ let titolo = '';
 
     const isFileProtocol = window.location.protocol === 'file:';
     const corsAttr = isFileProtocol ? '' : 'crossorigin="anonymous"';
+    const numClass = num.includes('/') ? 'export-num is-slash' : 'export-num';
 
     return `
         <div class="export-card">
             <div class="export-left">
                 <div class="export-label">${label}</div>
-                <div class="export-num">${num}</div>
+                <div class="${numClass}">${num}</div>
             </div>
             ${imgSrc ? `<img class="export-img" src="${imgSrc}" alt="${titolo}" ${corsAttr} onerror="this.style.display='none';">` : ''}
             <div class="export-text">
@@ -3726,70 +3739,82 @@ async function esportaQuadro(formato) {
             allowTaint: isFileProtocol,
             backgroundColor: '#f7eed9',
             onclone: (clonedDoc) => {
-                const sheet = clonedDoc.querySelector('.export-sheet');
-                if (sheet) {
-                    sheet.style.position = 'relative';
-                    sheet.style.left = '0';
-                    sheet.style.top = '0';
-                    sheet.style.width = '900px';
-                    sheet.style.minWidth = '900px';
-                    sheet.style.maxWidth = '900px';
-                    sheet.style.height = '1640px';
-                    sheet.style.paddingBottom = '250px';
-                    sheet.style.overflow = 'hidden';
-                    sheet.style.boxSizing = 'border-box';
-                }
+    const sheet = clonedDoc.querySelector('.export-sheet');
+    if (sheet) {
+        sheet.style.position = 'relative';
+        sheet.style.left = '0';
+        sheet.style.top = '0';
+        sheet.style.width = '900px';
+        sheet.style.minWidth = '900px';
+        sheet.style.maxWidth = '900px';
+        sheet.style.minHeight = '1580px';
+        sheet.style.height = 'auto';
+        sheet.style.padding = '32px 28px 225px 28px';
+        sheet.style.overflow = 'hidden';
+        sheet.style.boxSizing = 'border-box';
+    }
 
-                const setImgStyle = (selector, css) => {
-                    const el = clonedDoc.querySelector(selector);
-                    if (el) el.style.cssText = css;
-                };
+    const setImgStyle = (selector, css) => {
+        const el = clonedDoc.querySelector(selector);
+        if (el) el.style.cssText = css;
+    };
 
-                setImgStyle('.export-decor-top-left', `
-                    position:absolute; top:-22px; left:-26px;
-                    width:210px; height:210px; max-width:none;
-                    object-fit:contain; pointer-events:none; z-index:0;
-                    mix-blend-mode:multiply;
-                `);
+    setImgStyle('.export-decor-top-left', `
+        position:absolute; top:-22px; left:-26px;
+        width:210px; height:210px; max-width:none;
+        object-fit:contain; pointer-events:none; z-index:0;
+        mix-blend-mode:multiply;
+    `);
 
-                setImgStyle('.export-decor-top-right', `
-                    position:absolute; top:0; right:0;
-                    width:310px; height:195px; max-width:none;
-                    object-fit:cover; object-position:right top;
-                    pointer-events:none; z-index:0;
-                `);
+    setImgStyle('.export-decor-top-right', `
+        position:absolute; top:0; right:0;
+        width:310px; height:195px; max-width:none;
+        object-fit:cover; object-position:right top;
+        pointer-events:none; z-index:0;
+    `);
 
-                setImgStyle('.export-infinity-img', `
-                    width:145px; height:auto; max-width:none;
-                    display:block; margin:0 auto 8px auto;
-                    mix-blend-mode:multiply;
-                `);
+    setImgStyle('.export-infinity-img', `
+        width:118px; height:auto; max-width:none;
+        display:block; margin:0 auto 4px auto;
+        mix-blend-mode:multiply;
+    `);
 
-                setImgStyle('.export-decor-bottom', `
-                    position:absolute; left:0; bottom:0;
-                    width:900px; height:auto; max-height:215px; max-width:none;
-                    object-fit:contain; object-position:center bottom;
-                    pointer-events:none; z-index:1;
-                `);
+    setImgStyle('.export-decor-bottom', `
+        position:absolute; left:0; bottom:0;
+        width:900px; height:auto; max-height:220px; max-width:none;
+        object-fit:contain; object-position:center bottom;
+        pointer-events:none; z-index:1;
+    `);
 
-                const footerWrap = clonedDoc.querySelector('.export-footer-wrap');
-if (footerWrap) {
-    footerWrap.style.position = 'relative';
-    footerWrap.style.zIndex = '3';
-    footerWrap.style.width = 'calc(50% - 11px)';
-    footerWrap.style.marginLeft = 'auto';
-    footerWrap.style.marginTop = '-138px';
-    footerWrap.style.padding = '8px 0 68px 0';
-    footerWrap.style.textAlign = 'center';
+    const footerWrap = clonedDoc.querySelector('.export-footer-wrap');
+    if (footerWrap) {
+        footerWrap.style.position = 'relative';
+        footerWrap.style.zIndex = '3';
+        footerWrap.style.width = 'calc(50% - 11px)';
+        footerWrap.style.marginLeft = 'auto';
+        footerWrap.style.marginTop = '-138px';
+        footerWrap.style.padding = '8px 0 68px 0';
+        footerWrap.style.textAlign = 'center';
+    }
+
+    clonedDoc.querySelectorAll('.export-box').forEach((box) => {
+        box.style.background = '#fffdf8';
+        box.style.backgroundColor = '#fffdf8';
+    });
+
+    clonedDoc.querySelectorAll('.export-num').forEach((el) => {
+        const txt = (el.textContent || '').trim();
+        el.style.width = '56px';
+        el.style.height = '56px';
+        el.style.minWidth = '56px';
+        el.style.maxWidth = '56px';
+        el.style.flex = '0 0 56px';
+        el.style.padding = '0';
+        el.style.borderRadius = '50%';
+        el.style.background = '#fffdf8';
+        el.style.fontSize = txt.includes('/') ? '13.5px' : '17px';
+    });
 }
-
-clonedDoc.querySelectorAll('.export-box').forEach((box) => {
-    box.style.background = '#fffdf8';
-    box.style.backgroundColor = '#fffdf8';
-});
-
-            }
-        });
 
         if (formato === 'png') {
             const link = document.createElement('a');
