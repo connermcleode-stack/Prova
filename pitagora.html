@@ -3802,7 +3802,7 @@ async function esportaQuadro(formato) {
         box.style.backgroundColor = '#fffdf8';
     });
 
-    clonedDoc.querySelectorAll('.export-num').forEach((el) => {
+ clonedDoc.querySelectorAll('.export-num').forEach((el) => {
         const txt = (el.textContent || '').trim();
         el.style.width = '56px';
         el.style.height = '56px';
@@ -3815,6 +3815,7 @@ async function esportaQuadro(formato) {
         el.style.fontSize = txt.includes('/') ? '13.5px' : '17px';
     });
 }
+        });
 
         if (formato === 'png') {
             const link = document.createElement('a');
