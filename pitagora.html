@@ -1404,7 +1404,7 @@ button[onclick="eseguiCalcoloCompleto()"] {
     top: 0;
     width: 900px;
     min-height: 1580px;
-    padding: 36px 34px 250px 34px; /* più spazio in fondo per loto e onde */
+    padding: 36px 34px 230px 34px; /* più spazio in fondo per loto e onde */
     background:
         radial-gradient(circle at 12% 8%, rgba(244, 211, 122, 0.28) 0%, transparent 28%),
         radial-gradient(circle at 92% 6%, rgba(16, 46, 92, 0.22) 0%, transparent 34%),
@@ -1669,36 +1669,38 @@ button[onclick="eseguiCalcoloCompleto()"] {
 
 .export-footer-wrap {
     position: relative;
-    z-index: 3;                   /* sempre sopra alle decorazioni */
-    margin-top: 22px;
-    padding: 6px 0 18px 0;
+    z-index: 3;
+    width: calc(50% - 11px);
+    margin-left: auto;
+    margin-top: -138px;
+    padding: 8px 0 68px 0;
     text-align: center;
 }
 
 .export-infinity-img {
-    width: 145px !important;
+    width: 118px !important;
     height: auto !important;
     display: block;
-    margin: 0 auto 8px auto;
+    margin: 0 auto 4px auto;
     mix-blend-mode: multiply;
 }
 
 .export-footer {
     display: inline-flex;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: 34px;
+    font-size: 29px;
     font-weight: 600;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
     color: #0d274d;
 }
 
 .export-footer::before,
 .export-footer::after {
     content: '';
-    width: 86px;
+    width: 54px;
     height: 1.5px;
     background: linear-gradient(90deg, transparent, #c59735);
 }
@@ -3771,12 +3773,15 @@ async function esportaQuadro(formato) {
                 `);
 
                 const footerWrap = clonedDoc.querySelector('.export-footer-wrap');
-                if (footerWrap) {
-                    footerWrap.style.position = 'relative';
-                    footerWrap.style.zIndex = '3';
-                    footerWrap.style.marginTop = '22px';
-                    footerWrap.style.padding = '6px 0 18px 0';
-                }
+if (footerWrap) {
+    footerWrap.style.position = 'relative';
+    footerWrap.style.zIndex = '3';
+    footerWrap.style.width = 'calc(50% - 11px)';
+    footerWrap.style.marginLeft = 'auto';
+    footerWrap.style.marginTop = '-138px';
+    footerWrap.style.padding = '8px 0 68px 0';
+    footerWrap.style.textAlign = 'center';
+}
             }
         });
 
