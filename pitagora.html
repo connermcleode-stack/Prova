@@ -3723,59 +3723,94 @@ async function esportaQuadro(formato) {
             useCORS: !isFileProtocol,
             allowTaint: isFileProtocol,
             backgroundColor: '#f7eed9',
-onclone: (clonedDoc) => {
-    const sheet = clonedDoc.querySelector('.export-sheet');
-    if (sheet) {
-        sheet.style.position = 'relative';
-        sheet.style.left = '0';
-        sheet.style.top = '0';
-        sheet.style.width = '900px';
-        sheet.style.minWidth = '900px';
-        sheet.style.maxWidth = '900px';
-        sheet.style.height = '1640px'; // un po' più spazio per separare infinito e loto
-        sheet.style.paddingBottom = '250px';
-        sheet.style.overflow = 'hidden';
-        sheet.style.boxSizing = 'border-box';
-    }
+            onclone: (clonedDoc) => {
+                const sheet = clonedDoc.querySelector('.export-sheet');
+                if (sheet) {
+                    sheet.style.position = 'relative';
+                    sheet.style.left = '0';
+                    sheet.style.top = '0';
+                    sheet.style.width = '900px';
+                    sheet.style.minWidth = '900px';
+                    sheet.style.maxWidth = '900px';
+                    sheet.style.height = '1640px';
+                    sheet.style.paddingBottom = '250px';
+                    sheet.style.overflow = 'hidden';
+                    sheet.style.boxSizing = 'border-box';
+                }
 
-    const setImgStyle = (selector, css) => {
-        const el = clonedDoc.querySelector(selector);
-        if (el) el.style.cssText = css;
-    };
+                const setImgStyle = (selector, css) => {
+                    const el = clonedDoc.querySelector(selector);
+                    if (el) el.style.cssText = css;
+                };
 
-    setImgStyle('.export-decor-top-left', `
-        position:absolute; top:-22px; left:-26px;
-        width:210px; height:210px; max-width:none;
-        object-fit:contain; pointer-events:none; z-index:0;
-        mix-blend-mode:multiply;
-    `);
+                setImgStyle('.export-decor-top-left', `
+                    position:absolute; top:-22px; left:-26px;
+                    width:210px; height:210px; max-width:none;
+                    object-fit:contain; pointer-events:none; z-index:0;
+                    mix-blend-mode:multiply;
+                `);
 
-    setImgStyle('.export-decor-top-right', `
-        position:absolute; top:0; right:0;
-        width:310px; height:195px; max-width:none;
-        object-fit:cover; object-position:right top;
-        pointer-events:none; z-index:0;
-    `);
+                setImgStyle('.export-decor-top-right', `
+                    position:absolute; top:0; right:0;
+                    width:310px; height:195px; max-width:none;
+                    object-fit:cover; object-position:right top;
+                    pointer-events:none; z-index:0;
+                `);
 
-    setImgStyle('.export-infinity-img', `
-        width:145px; height:auto; max-width:none;
-        display:block; margin:0 auto 8px auto;
-        mix-blend-mode:multiply;
-    `);
+                setImgStyle('.export-infinity-img', `
+                    width:145px; height:auto; max-width:none;
+                    display:block; margin:0 auto 8px auto;
+                    mix-blend-mode:multiply;
+                `);
 
-    setImgStyle('.export-decor-bottom', `
-        position:absolute; left:0; bottom:0;
-        width:900px; height:auto; max-height:215px; max-width:none;
-        object-fit:contain; object-position:center bottom;
-        pointer-events:none; z-index:1;
-    `);
+                setImgStyle('.export-decor-bottom', `
+                    position:absolute; left:0; bottom:0;
+                    width:900px; height:auto; max-height:215px; max-width:none;
+                    object-fit:contain; object-position:center bottom;
+                    pointer-events:none; z-index:1;
+                `);
 
-    const footerWrap = clonedDoc.querySelector('.export-footer-wrap');
-    if (footerWrap) {
-        footerWrap.style.position = 'relative';
-        footerWrap.style.zIndex = '3';
-        footerWrap.style.marginTop = '22px';
-        footerWrap.style.padding = '6px 0 18px 0';
+                const footerWrap = clonedDoc.querySelector('.export-footer-wrap');
+                if (footerWrap) {
+                    footerWrap.style.position = 'relative';
+                    footerWrap.style.zIndex = '3';
+                    footerWrap.style.marginTop = '22px';
+                    footerWrap.style.padding = '6px 0 18px 0';
+                }
+            }
+        });
+
+        if (formato === 'png') {
+            const link = document.createElement('a');
+            link.download = `${fileName}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        } else if (formato === 'pdf') {
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+                alert('Libreria PDF non caricata.');
+                return;
+            }
+            const { jsPDF } = window.jspdf;
+            const imgData = canvas.toDataURL('image/jpeg', 0.95);
+            const pdf = new jsPDF({
+                orientation: 'portrait',
+                unit: 'mm',
+                format: 'a4'
+            });
+            const pageW = pdf.internal.pageSize.getWidth();
+            const pageH = pdf.internal.pageSize.getHeight();
+            const imgH = (canvas.height * pageW) / canvas.width;
+
+            if (imgH <= pageH) {
+                pdf.addImage(imgData, 'JPEG', 0, (pageH - imgH) / 2, pageW, imgH);
+            } else {
+                const scaledW = (canvas.width * pageH) / canvas.height;
+                pdf.addImage(imgData, 'JPEG', (pageW - scaledW) / 2, 0, scaledW, pageH);
+            }
+            pdf.save(`${fileName}.pdf`);
+        }
+    } finally {
+        wrap.remove();
     }
 }
 </script>
