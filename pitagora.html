@@ -1684,49 +1684,48 @@ button[onclick="eseguiCalcoloCompleto()"] {
     z-index: 3;
     width: calc(50% - 10px);
     margin-left: auto;
-    margin-top: 14px;
-    padding: 4px 0 10px 0;
-    text-align: center;
+    margin-top: 22px;
+    padding: 4px 0 8px 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    text-align: center;
 }
 
 .export-symbol-svg {
     width: 112px;
     height: 112px;
     display: block;
-    margin: 0 auto 6px auto;
-    filter: drop-shadow(0 2px 6px rgba(14, 42, 85, 0.14));
+    margin: 0 auto 10px auto;
 }
 
-.export-footer {
-    display: inline-flex;
+.export-footer-row {
+    display: flex;
     align-items: center;
     justify-content: center;
     gap: 14px;
+    width: 100%;
+}
+
+.export-footer-line {
+    flex: 1;
+    max-width: 96px;
+    height: 1.5px;
+    background: #c79a38;
+    opacity: 0.75;
+}
+
+.export-footer {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: 28px;
+    font-size: 30px;
     font-weight: 600;
     letter-spacing: 0.6px;
-    line-height: 1.1;
+    line-height: 1.05;
     color: #0e2a55;
+    white-space: nowrap;
 }
-
-.export-footer::before,
-.export-footer::after {
-    content: '';
-    width: 64px;
-    height: 1.4px;
-    background: linear-gradient(90deg, transparent, #c79a38);
-}
-
-.export-footer::after {
-    background: linear-gradient(270deg, transparent, #c79a38);
-}
-
     </style> 
 
     <script>
@@ -3685,24 +3684,21 @@ function creaElementoExport() {
                 </div>
             </div>
 
-            <div class="export-footer-wrap">
-                <svg viewBox="0 0 100 100" class="export-symbol-svg" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="exportGoldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#dfb85b" />
-                            <stop offset="100%" stop-color="#a87c24" />
-                        </linearGradient>
-                    </defs>
-                    <circle cx="50" cy="50" r="45" fill="#fffdf8" stroke="url(#exportGoldGrad)" stroke-width="2.6" />
-                    <polygon points="50,23 26,67 74,67" fill="none" stroke="#12325f" stroke-width="2.4" stroke-linejoin="round" />
-                    <text x="50" y="18.5" fill="#0e2a55" font-family="'Cinzel', serif" font-size="11.5" font-weight="700" text-anchor="middle">7</text>
-                    <text x="17.5" y="73" fill="#0e2a55" font-family="'Cinzel', serif" font-size="11.5" font-weight="700" text-anchor="middle">3</text>
-                    <text x="82.5" y="73" fill="#0e2a55" font-family="'Cinzel', serif" font-size="11.5" font-weight="700" text-anchor="middle">4</text>
-                    <text x="50" y="57.5" fill="#9e741f" font-family="'Cinzel', serif" font-size="14.5" font-weight="700" text-anchor="middle">5</text>
-                </svg>
-                <div class="export-footer">Numerosophia</div>
-            </div>
-        </div>
+           <div class="export-footer-wrap">
+    <svg viewBox="0 0 100 100" width="112" height="112" class="export-symbol-svg" aria-hidden="true">
+        <circle cx="50" cy="50" r="45" fill="#fffdf8" stroke="#c99c39" stroke-width="2.6" />
+        <polygon points="50,23 26,67 74,67" fill="none" stroke="#12325f" stroke-width="2.4" stroke-linejoin="round" />
+        <text x="50" y="18.5" fill="#0e2a55" font-family="Cinzel, Georgia, serif" font-size="11.5" font-weight="700" text-anchor="middle">7</text>
+        <text x="17.5" y="73" fill="#0e2a55" font-family="Cinzel, Georgia, serif" font-size="11.5" font-weight="700" text-anchor="middle">3</text>
+        <text x="82.5" y="73" fill="#0e2a55" font-family="Cinzel, Georgia, serif" font-size="11.5" font-weight="700" text-anchor="middle">4</text>
+        <text x="50" y="57.5" fill="#a87c24" font-family="Cinzel, Georgia, serif" font-size="14.5" font-weight="700" text-anchor="middle">5</text>
+    </svg>
+    <div class="export-footer-row">
+        <span class="export-footer-line"></span>
+        <div class="export-footer">Numerosophia</div>
+        <span class="export-footer-line"></span>
+    </div>
+</div>
 
     `;
     return { wrap, fileName: `Numerosophia_${titoloNome.replace(/\s+/g, '_')}` };
@@ -3804,7 +3800,7 @@ async function esportaQuadro(formato) {
 
               setImgStyle('.export-symbol-svg', `
                     width:112px; height:112px; max-width:none;
-                    display:block; margin:0 auto 6px auto;
+                    display:block; margin:0 auto 10px auto; filter:none;
                 `);
 
                 const footerWrap = clonedDoc.querySelector('.export-footer-wrap');
@@ -3813,8 +3809,8 @@ async function esportaQuadro(formato) {
                     footerWrap.style.zIndex = '3';
                     footerWrap.style.width = 'calc(50% - 10px)';
                     footerWrap.style.marginLeft = 'auto';
-                    footerWrap.style.marginTop = '14px';
-                    footerWrap.style.padding = '4px 0 10px 0';
+                    footerWrap.style.marginTop = '22px';
+                    footerWrap.style.padding = '4px 0 8px 0';
                     footerWrap.style.display = 'flex';
                     footerWrap.style.flexDirection = 'column';
                     footerWrap.style.alignItems = 'center';
@@ -3822,14 +3818,23 @@ async function esportaQuadro(formato) {
                     footerWrap.style.textAlign = 'center';
                 }
 
+                clonedDoc.querySelectorAll('.export-footer-line').forEach((line) => {
+                    line.style.flex = '1';
+                    line.style.maxWidth = '96px';
+                    line.style.height = '1.5px';
+                    line.style.background = '#c79a38';
+                    line.style.opacity = '0.75';
+                });
+
                 const footerText = clonedDoc.querySelector('.export-footer');
                 if (footerText) {
-                    footerText.style.fontFamily = "'Cormorant Garamond', serif";
+                    footerText.style.fontFamily = "'Cormorant Garamond', Georgia, serif";
                     footerText.style.fontStyle = 'italic';
-                    footerText.style.fontSize = '28px';
+                    footerText.style.fontSize = '30px';
                     footerText.style.fontWeight = '600';
                     footerText.style.letterSpacing = '0.6px';
                     footerText.style.color = '#0e2a55';
+                    footerText.style.whiteSpace = 'nowrap';
                 }
 
                 clonedDoc.querySelectorAll('.export-box').forEach((box) => {
