@@ -1403,9 +1403,9 @@ button[onclick="eseguiCalcoloCompleto()"] {
     left: -9999px;
     top: 0;
     width: 900px;
-    min-height: 1580px;
+    min-height: 1420px;
     height: auto;
-    padding: 32px 28px 225px 28px; /* spazio in fondo per loto e onde */
+    padding: 32px 28px 44px 28px; /* spazio in fondo per loto e onde */
     background:
         radial-gradient(circle at 12% 8%, rgba(244, 211, 122, 0.28) 0%, transparent 28%),
         radial-gradient(circle at 92% 6%, rgba(16, 46, 92, 0.22) 0%, transparent 34%),
@@ -1418,12 +1418,7 @@ button[onclick="eseguiCalcoloCompleto()"] {
 
 .export-decor-top-left,
 .export-decor-top-right,
-.export-decor-bottom {
-    position: absolute !important;
-    pointer-events: none;
-    z-index: 0;
-    max-width: none !important;
-}
+
 
 .export-decor-top-left {
     top: -18px !important;
@@ -1685,8 +1680,7 @@ button[onclick="eseguiCalcoloCompleto()"] {
     z-index: 3;
     width: calc(50% - 11px);
     margin-left: auto;
-    margin-top: -138px;
-    padding: 8px 0 68px 0;
+    padding: 8px 0 16px 0;
     text-align: center;
 }
 
@@ -3699,7 +3693,6 @@ function creaElementoExport() {
             </div>
         </div>
 
-        <img class="export-decor-bottom" src="./decor/bottom-waves.png" alt="" onerror="this.style.display='none';">
     `;
     return { wrap, fileName: `Numerosophia_${titoloNome.replace(/\s+/g, '_')}` };
 }
@@ -3738,9 +3731,11 @@ async function esportaQuadro(formato) {
     }
 
     const { wrap, fileName } = creaElementoExport();
+    // Rimuove l'immagine del loto/onde in fondo prima del rendering
+    wrap.querySelector('.export-decor-bottom')?.remove();
     document.body.appendChild(wrap);
 
-   try {
+    try {
         await attendiImmagini(wrap);
 
         const isFileProtocol = window.location.protocol === 'file:';
@@ -3752,81 +3747,74 @@ async function esportaQuadro(formato) {
             allowTaint: isFileProtocol,
             backgroundColor: '#f7eed9',
             onclone: (clonedDoc) => {
-    const sheet = clonedDoc.querySelector('.export-sheet');
-    if (sheet) {
-        sheet.style.position = 'relative';
-        sheet.style.left = '0';
-        sheet.style.top = '0';
-        sheet.style.width = '900px';
-        sheet.style.minWidth = '900px';
-        sheet.style.maxWidth = '900px';
-        sheet.style.minHeight = '1580px';
-        sheet.style.height = 'auto';
-        sheet.style.padding = '32px 28px 225px 28px';
-        sheet.style.overflow = 'hidden';
-        sheet.style.boxSizing = 'border-box';
-    }
+                const sheet = clonedDoc.querySelector('.export-sheet');
+                if (sheet) {
+                    sheet.style.position = 'relative';
+                    sheet.style.left = '0';
+                    sheet.style.top = '0';
+                    sheet.style.width = '900px';
+                    sheet.style.minWidth = '900px';
+                    sheet.style.maxWidth = '900px';
+                    sheet.style.minHeight = '0';
+                    sheet.style.height = 'auto';
+                    sheet.style.padding = '32px 28px 44px 28px';
+                    sheet.style.overflow = 'hidden';
+                    sheet.style.boxSizing = 'border-box';
+                }
 
-    const setImgStyle = (selector, css) => {
-        const el = clonedDoc.querySelector(selector);
-        if (el) el.style.cssText = css;
-    };
+                const setImgStyle = (selector, css) => {
+                    const el = clonedDoc.querySelector(selector);
+                    if (el) el.style.cssText = css;
+                };
 
-    setImgStyle('.export-decor-top-left', `
-        position:absolute; top:-22px; left:-26px;
-        width:210px; height:210px; max-width:none;
-        object-fit:contain; pointer-events:none; z-index:0;
-        mix-blend-mode:multiply;
-    `);
+                setImgStyle('.export-decor-top-left', `
+                    position:absolute; top:-22px; left:-26px;
+                    width:210px; height:210px; max-width:none;
+                    object-fit:contain; pointer-events:none; z-index:0;
+                    mix-blend-mode:multiply;
+                `);
 
-    setImgStyle('.export-decor-top-right', `
-        position:absolute; top:0; right:0;
-        width:310px; height:195px; max-width:none;
-        object-fit:cover; object-position:right top;
-        pointer-events:none; z-index:0;
-    `);
+                setImgStyle('.export-decor-top-right', `
+                    position:absolute; top:0; right:0;
+                    width:310px; height:195px; max-width:none;
+                    object-fit:cover; object-position:right top;
+                    pointer-events:none; z-index:0;
+                `);
 
-    setImgStyle('.export-symbol-svg', `
-        width:118px; height:118px; max-width:none;
-        display:block; margin:0 auto 4px auto;
-    `);
+                setImgStyle('.export-symbol-svg', `
+                    width:118px; height:118px; max-width:none;
+                    display:block; margin:0 auto 4px auto;
+                `);
 
-    setImgStyle('.export-decor-bottom', `
-        position:absolute; left:0; bottom:0;
-        width:900px; height:auto; max-height:220px; max-width:none;
-        object-fit:contain; object-position:center bottom;
-        pointer-events:none; z-index:1;
-    `);
+                const footerWrap = clonedDoc.querySelector('.export-footer-wrap');
+                if (footerWrap) {
+                    footerWrap.style.position = 'relative';
+                    footerWrap.style.zIndex = '3';
+                    footerWrap.style.width = 'calc(50% - 11px)';
+                    footerWrap.style.marginLeft = 'auto';
+                    footerWrap.style.marginTop = '24px';
+                    footerWrap.style.padding = '8px 0 16px 0';
+                    footerWrap.style.textAlign = 'center';
+                }
 
-    const footerWrap = clonedDoc.querySelector('.export-footer-wrap');
-    if (footerWrap) {
-        footerWrap.style.position = 'relative';
-        footerWrap.style.zIndex = '3';
-        footerWrap.style.width = 'calc(50% - 11px)';
-        footerWrap.style.marginLeft = 'auto';
-        footerWrap.style.marginTop = '-138px';
-        footerWrap.style.padding = '8px 0 68px 0';
-        footerWrap.style.textAlign = 'center';
-    }
+                clonedDoc.querySelectorAll('.export-box').forEach((box) => {
+                    box.style.background = '#fffdf8';
+                    box.style.backgroundColor = '#fffdf8';
+                });
 
-    clonedDoc.querySelectorAll('.export-box').forEach((box) => {
-        box.style.background = '#fffdf8';
-        box.style.backgroundColor = '#fffdf8';
-    });
-
-    clonedDoc.querySelectorAll('.export-num').forEach((el) => {
-        const txt = (el.textContent || '').trim();
-        el.style.width = '56px';
-        el.style.height = '56px';
-        el.style.minWidth = '56px';
-        el.style.maxWidth = '56px';
-        el.style.flex = '0 0 56px';
-        el.style.padding = '0';
-        el.style.borderRadius = '50%';
-        el.style.background = '#fffdf8';
-        el.style.fontSize = txt.includes('/') ? '16px' : '20px';
-    });
-}
+                clonedDoc.querySelectorAll('.export-num').forEach((el) => {
+                    const txt = (el.textContent || '').trim();
+                    el.style.width = '56px';
+                    el.style.height = '56px';
+                    el.style.minWidth = '56px';
+                    el.style.maxWidth = '56px';
+                    el.style.flex = '0 0 56px';
+                    el.style.padding = '0';
+                    el.style.borderRadius = '50%';
+                    el.style.background = '#fffdf8';
+                    el.style.fontSize = txt.includes('/') ? '16px' : '20px';
+                });
+            }
         });
 
         if (formato === 'png') {
