@@ -1682,42 +1682,49 @@ button[onclick="eseguiCalcoloCompleto()"] {
 .export-footer-wrap {
     position: relative;
     z-index: 3;
-    width: calc(50% - 11px);
+    width: calc(50% - 10px);
     margin-left: auto;
-    padding: 8px 0 16px 0;
+    margin-top: 14px;
+    padding: 4px 0 10px 0;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
 .export-symbol-svg {
-    width: 118px;
-    height: 118px;
+    width: 112px;
+    height: 112px;
     display: block;
-    margin: 0 auto 4px auto;
-    filter: drop-shadow(0 3px 8px rgba(14, 42, 85, 0.14));
+    margin: 0 auto 6px auto;
+    filter: drop-shadow(0 2px 6px rgba(14, 42, 85, 0.14));
 }
 
 .export-footer {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    justify-content: center;
+    gap: 14px;
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: 29px;
+    font-size: 28px;
     font-weight: 600;
-    letter-spacing: 0.8px;
-    color: #0d274d;
+    letter-spacing: 0.6px;
+    line-height: 1.1;
+    color: #0e2a55;
 }
 
 .export-footer::before,
 .export-footer::after {
     content: '';
-    width: 54px;
-    height: 1.5px;
-    background: linear-gradient(90deg, transparent, #c59735);
+    width: 64px;
+    height: 1.4px;
+    background: linear-gradient(90deg, transparent, #c79a38);
 }
 
 .export-footer::after {
-    background: linear-gradient(270deg, transparent, #c59735);
+    background: linear-gradient(270deg, transparent, #c79a38);
 }
 
     </style> 
@@ -3795,20 +3802,34 @@ async function esportaQuadro(formato) {
     z-index: 0 !important;
 `);
 
-                setImgStyle('.export-symbol-svg', `
-                    width:118px; height:118px; max-width:none;
-                    display:block; margin:0 auto 4px auto;
+              setImgStyle('.export-symbol-svg', `
+                    width:112px; height:112px; max-width:none;
+                    display:block; margin:0 auto 6px auto;
                 `);
 
                 const footerWrap = clonedDoc.querySelector('.export-footer-wrap');
                 if (footerWrap) {
                     footerWrap.style.position = 'relative';
                     footerWrap.style.zIndex = '3';
-                    footerWrap.style.width = 'calc(50% - 11px)';
+                    footerWrap.style.width = 'calc(50% - 10px)';
                     footerWrap.style.marginLeft = 'auto';
-                    footerWrap.style.marginTop = '24px';
-                    footerWrap.style.padding = '8px 0 16px 0';
+                    footerWrap.style.marginTop = '14px';
+                    footerWrap.style.padding = '4px 0 10px 0';
+                    footerWrap.style.display = 'flex';
+                    footerWrap.style.flexDirection = 'column';
+                    footerWrap.style.alignItems = 'center';
+                    footerWrap.style.justifyContent = 'center';
                     footerWrap.style.textAlign = 'center';
+                }
+
+                const footerText = clonedDoc.querySelector('.export-footer');
+                if (footerText) {
+                    footerText.style.fontFamily = "'Cormorant Garamond', serif";
+                    footerText.style.fontStyle = 'italic';
+                    footerText.style.fontSize = '28px';
+                    footerText.style.fontWeight = '600';
+                    footerText.style.letterSpacing = '0.6px';
+                    footerText.style.color = '#0e2a55';
                 }
 
                 clonedDoc.querySelectorAll('.export-box').forEach((box) => {
