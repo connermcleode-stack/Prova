@@ -1418,7 +1418,11 @@ button[onclick="eseguiCalcoloCompleto()"] {
 
 .export-decor-top-left,
 .export-decor-top-right,
-
+.export-decor-bottom {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+}
 
 .export-decor-top-left {
     top: -18px !important;
@@ -1463,7 +1467,7 @@ button[onclick="eseguiCalcoloCompleto()"] {
 
 .export-header {
     text-align: center;
-    padding: 8px 175px 18px 175px;
+    padding: 8px 150px 18px 150px;
     margin-bottom: 14px;
 }
 
@@ -3774,14 +3778,21 @@ async function esportaQuadro(formato) {
                     mix-blend-mode:multiply;
                 `);
 
-               setImgStyle('.export-decor-top-right', `
-    position:absolute; top:0; right:0;
-    width:195px; height:135px; max-width:none;
-    object-fit:cover; object-position:right top;
-    border-bottom-left-radius:120px;
-    -webkit-mask-image:radial-gradient(circle at 100% 0%, #000 52%, transparent 86%);
-    mask-image:radial-gradient(circle at 100% 0%, #000 52%, transparent 86%);
-    pointer-events:none; z-index:0;
+  setImgStyle('.export-decor-top-right', `
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: auto !important;
+    width: 195px !important;
+    height: 135px !important;
+    max-width: none !important;
+    object-fit: cover !important;
+    object-position: right top !important;
+    border-bottom-left-radius: 120px !important;
+    -webkit-mask-image: radial-gradient(circle at 100% 0%, #000 52%, transparent 86%) !important;
+    mask-image: radial-gradient(circle at 100% 0%, #000 52%, transparent 86%) !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
 `);
 
                 setImgStyle('.export-symbol-svg', `
