@@ -1690,12 +1690,12 @@ button[onclick="eseguiCalcoloCompleto()"] {
     text-align: center;
 }
 
-.export-infinity-img {
-    width: 118px !important;
-    height: auto !important;
+.export-symbol-svg {
+    width: 118px;
+    height: 118px;
     display: block;
     margin: 0 auto 4px auto;
-    mix-blend-mode: multiply;
+    filter: drop-shadow(0 3px 8px rgba(14, 42, 85, 0.14));
 }
 
 .export-footer {
@@ -3681,7 +3681,20 @@ function creaElementoExport() {
             </div>
 
             <div class="export-footer-wrap">
-                <img class="export-infinity-img" src="./decor/infinity.png" alt="" onerror="this.style.display='none';">
+                <svg viewBox="0 0 100 100" class="export-symbol-svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="exportGoldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#dfb85b" />
+                            <stop offset="100%" stop-color="#a87c24" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="45" fill="#fffdf8" stroke="url(#exportGoldGrad)" stroke-width="2.6" />
+                    <polygon points="50,23 26,67 74,67" fill="none" stroke="#12325f" stroke-width="2.4" stroke-linejoin="round" />
+                    <text x="50" y="18.5" fill="#0e2a55" font-family="'Cinzel', serif" font-size="11.5" font-weight="700" text-anchor="middle">7</text>
+                    <text x="17.5" y="73" fill="#0e2a55" font-family="'Cinzel', serif" font-size="11.5" font-weight="700" text-anchor="middle">3</text>
+                    <text x="82.5" y="73" fill="#0e2a55" font-family="'Cinzel', serif" font-size="11.5" font-weight="700" text-anchor="middle">4</text>
+                    <text x="50" y="57.5" fill="#9e741f" font-family="'Cinzel', serif" font-size="14.5" font-weight="700" text-anchor="middle">5</text>
+                </svg>
                 <div class="export-footer">Numerosophia</div>
             </div>
         </div>
@@ -3773,10 +3786,9 @@ async function esportaQuadro(formato) {
         pointer-events:none; z-index:0;
     `);
 
-    setImgStyle('.export-infinity-img', `
-        width:118px; height:auto; max-width:none;
+    setImgStyle('.export-symbol-svg', `
+        width:118px; height:118px; max-width:none;
         display:block; margin:0 auto 4px auto;
-        mix-blend-mode:multiply;
     `);
 
     setImgStyle('.export-decor-bottom', `
@@ -3802,7 +3814,7 @@ async function esportaQuadro(formato) {
         box.style.backgroundColor = '#fffdf8';
     });
 
- clonedDoc.querySelectorAll('.export-num').forEach((el) => {
+    clonedDoc.querySelectorAll('.export-num').forEach((el) => {
         const txt = (el.textContent || '').trim();
         el.style.width = '56px';
         el.style.height = '56px';
