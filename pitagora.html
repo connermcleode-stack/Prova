@@ -1434,13 +1434,13 @@ button[onclick="eseguiCalcoloCompleto()"] {
 .export-decor-top-right {
     top: 0 !important;
     right: 0 !important;
-    width: 300px !important;
-    height: 195px !important;
+    width: 195px !important;
+    height: 135px !important;
     object-fit: cover;
     object-position: right top;
-    border-bottom-left-radius: 140px;
-    -webkit-mask-image: linear-gradient(225deg, #000 58%, transparent 96%);
-    mask-image: linear-gradient(225deg, #000 58%, transparent 96%);
+    border-bottom-left-radius: 120px;
+    -webkit-mask-image: radial-gradient(circle at 100% 0%, #000 52%, transparent 86%);
+    mask-image: radial-gradient(circle at 100% 0%, #000 52%, transparent 86%);
 }
 
 .export-decor-bottom {
@@ -1463,15 +1463,15 @@ button[onclick="eseguiCalcoloCompleto()"] {
 
 .export-header {
     text-align: center;
-    padding: 8px 140px 18px 140px;
+    padding: 8px 175px 18px 175px;
     margin-bottom: 14px;
 }
 
 .export-nome {
     font-family: 'Cinzel', serif;
-    font-size: 40px;
+    font-size: 36px;
     font-weight: 600;
-    letter-spacing: 2.2px;
+    letter-spacing: 2px;
     color: #0e2a55;
     margin: 0;
     text-transform: uppercase;
@@ -3774,12 +3774,15 @@ async function esportaQuadro(formato) {
                     mix-blend-mode:multiply;
                 `);
 
-                setImgStyle('.export-decor-top-right', `
-                    position:absolute; top:0; right:0;
-                    width:310px; height:195px; max-width:none;
-                    object-fit:cover; object-position:right top;
-                    pointer-events:none; z-index:0;
-                `);
+               setImgStyle('.export-decor-top-right', `
+    position:absolute; top:0; right:0;
+    width:195px; height:135px; max-width:none;
+    object-fit:cover; object-position:right top;
+    border-bottom-left-radius:120px;
+    -webkit-mask-image:radial-gradient(circle at 100% 0%, #000 52%, transparent 86%);
+    mask-image:radial-gradient(circle at 100% 0%, #000 52%, transparent 86%);
+    pointer-events:none; z-index:0;
+`);
 
                 setImgStyle('.export-symbol-svg', `
                     width:118px; height:118px; max-width:none;
