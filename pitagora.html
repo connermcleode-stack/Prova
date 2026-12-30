@@ -1684,8 +1684,8 @@ button[onclick="eseguiCalcoloCompleto()"] {
     z-index: 3;
     width: calc(50% - 10px);
     margin-left: auto;
-    margin-top: 22px;
-    padding: 4px 0 8px 0;
+    margin-top: 24px;
+    padding: 6px 0 8px 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1694,10 +1694,11 @@ button[onclick="eseguiCalcoloCompleto()"] {
 }
 
 .export-symbol-svg {
-    width: 112px;
-    height: 112px;
+    width: 118px;
+    height: 118px;
     display: block;
-    margin: 0 auto 10px auto;
+    margin: 0 auto 12px auto;
+    text-rendering: geometricPrecision;
 }
 
 .export-footer-row {
@@ -1719,7 +1720,7 @@ button[onclick="eseguiCalcoloCompleto()"] {
 .export-footer {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: 30px;
+    font-size: 32px;
     font-weight: 600;
     letter-spacing: 0.6px;
     line-height: 1.05;
@@ -3685,13 +3686,13 @@ function creaElementoExport() {
             </div>
 
            <div class="export-footer-wrap">
-    <svg viewBox="0 0 100 100" width="112" height="112" class="export-symbol-svg" aria-hidden="true">
-        <circle cx="50" cy="50" r="45" fill="#fffdf8" stroke="#c99c39" stroke-width="2.6" />
-        <polygon points="50,23 26,67 74,67" fill="none" stroke="#12325f" stroke-width="2.4" stroke-linejoin="round" />
-        <text x="50" y="18.5" fill="#0e2a55" font-family="Cinzel, Georgia, serif" font-size="11.5" font-weight="700" text-anchor="middle">7</text>
-        <text x="17.5" y="73" fill="#0e2a55" font-family="Cinzel, Georgia, serif" font-size="11.5" font-weight="700" text-anchor="middle">3</text>
-        <text x="82.5" y="73" fill="#0e2a55" font-family="Cinzel, Georgia, serif" font-size="11.5" font-weight="700" text-anchor="middle">4</text>
-        <text x="50" y="57.5" fill="#a87c24" font-family="Cinzel, Georgia, serif" font-size="14.5" font-weight="700" text-anchor="middle">5</text>
+    <svg viewBox="0 0 120 120" width="118" height="118" class="export-symbol-svg" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" fill="#fffdf8" stroke="#c99c39" stroke-width="2.6" />
+        <polygon points="60,28 31,80 89,80" fill="none" stroke="#12325f" stroke-width="2.5" stroke-linejoin="round" />
+        <text x="60" y="21" fill="#0e2a55" font-family="Cinzel, Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">7</text>
+        <text x="21" y="88" fill="#0e2a55" font-family="Cinzel, Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">3</text>
+        <text x="99" y="88" fill="#0e2a55" font-family="Cinzel, Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">4</text>
+        <text x="60" y="69" fill="#a87c24" font-family="Cinzel, Georgia, serif" font-size="17" font-weight="700" text-anchor="middle">5</text>
     </svg>
     <div class="export-footer-row">
         <span class="export-footer-line"></span>
@@ -3799,8 +3800,9 @@ async function esportaQuadro(formato) {
 `);
 
               setImgStyle('.export-symbol-svg', `
-                    width:112px; height:112px; max-width:none;
-                    display:block; margin:0 auto 10px auto; filter:none;
+                    width:118px; height:118px; max-width:none;
+                    display:block; margin:0 auto 12px auto; filter:none;
+                    text-rendering:geometricPrecision;
                 `);
 
                 const footerWrap = clonedDoc.querySelector('.export-footer-wrap');
@@ -3830,7 +3832,7 @@ async function esportaQuadro(formato) {
                 if (footerText) {
                     footerText.style.fontFamily = "'Cormorant Garamond', Georgia, serif";
                     footerText.style.fontStyle = 'italic';
-                    footerText.style.fontSize = '30px';
+                    footerText.style.fontSize = '32px';
                     footerText.style.fontWeight = '600';
                     footerText.style.letterSpacing = '0.6px';
                     footerText.style.color = '#0e2a55';
