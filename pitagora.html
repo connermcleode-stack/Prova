@@ -1850,15 +1850,14 @@ window.pitagoraGestisciIndietro = function () {
                     <textarea id="cognome" class="input-flessibile" placeholder="Es. Rossi" oninput="autoEspandi(this)"></textarea>
                 </div>
             </div>
-
-            <!-- RIGA 2: Data di Nascita e Anno Personale -->
-            <div style="display: flex; gap: 12px; width: 100%;">
-                <div style="flex: 1.2; display: flex; flex-direction: column;">
-                    <label for="dataNascita">Data di Nascita:</label>
+<!-- RIGA 2: Data di Nascita e Anno Personale -->
+            <div style="display: flex; gap: 12px; width: 100%; align-items: flex-end;">
+                <div style="flex: 1.25; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end;">
+                    <label for="dataNascita" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Data di Nascita:</label>
                     <input type="text" id="dataNascita" inputmode="numeric" placeholder="Es. 15/04/1983" maxlength="10" style="text-align: center; height: 45px;">
                 </div>
-                <div style="flex: 0.8; display: flex; flex-direction: column;">
-                    <label for="annoCorrente"> Per Anno personale:</label>
+                <div style="flex: 0.75; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end;">
+                    <label for="annoCorrente" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Anno personale:</label>
                     <input type="number" id="annoCorrente" placeholder="2027" value="2027" style="text-align: center; height: 45px;">
                 </div>
             </div>
